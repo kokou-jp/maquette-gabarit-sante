@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500" role="img" aria-label="Portrait de démonstration">
+  <rect width="400" height="500" fill="#F4F8FC"/>
+  <circle cx="200" cy="170" r="125" fill="#1677C8" opacity="0.12"/>
+  <circle cx="200" cy="190" r="68" fill="#B9CDE4"/>
+  <path d="M70 500c0-92 58-160 130-160s130 68 130 160z" fill="#B9CDE4"/>
+  <rect x="150" y="330" width="100" height="100" rx="18" fill="#123B65"/>
+  <rect x="192" y="352" width="16" height="56" rx="6" fill="#fff"/>
+  <rect x="172" y="372" width="56" height="16" rx="6" fill="#fff"/>
+  <text x="200" y="472" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="18" font-weight="600" fill="#123B65">Praticien 1</text>
+</svg>

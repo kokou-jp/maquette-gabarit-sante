@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 560" role="img" aria-label="Accueil & consultation">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#F4F8FC"/>
+      <stop offset="1" stop-color="#DCEAF8"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="560" fill="url(#bg)"/>
+  <circle cx="656" cy="134.4" r="168" fill="#1677C8" opacity="0.12"/>
+  <circle cx="128" cy="459.2" r="123.2" fill="#20BFA9" opacity="0.14"/>
+  <g transform="translate(366 206)">
+    <rect width="68" height="68" rx="18" fill="#123B65"/>
+    <rect x="29" y="14" width="10" height="40" rx="4" fill="#fff"/>
+    <rect x="14" y="29" width="40" height="10" rx="4" fill="#fff"/>
+    <circle cx="55" cy="13" r="7" fill="#20BFA9"/>
+  </g>
+  <text x="50%" y="314" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="25" font-weight="700" fill="#123B65">Accueil & consultation</text>
+  <text x="50%" y="342" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="18" fill="#526277">Visuel de démonstration — à remplacer</text>
+</svg>

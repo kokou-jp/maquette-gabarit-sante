@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex,">
+  <meta name="theme-color" content="#123B65">
+  <title>Gabarit Santé</title>
+
+  <!-- Favicon par défaut. Mis à jour dynamiquement par renderFavicon(cfg)
+       à partir de config.identity.favicon (un favicon par établissement). -->
+  <link id="site-favicon" rel="icon" type="image/svg+xml" href="assets/icons/favicon-default.svg">
+  <link id="site-touch-icon" rel="apple-touch-icon" href="assets/icons/favicon-default.svg">
+
+  <!-- Configuration de l'établissement AVANT le thème Tailwind : les couleurs
+       de config.js alimentent src/styles/tailwind.config.js. -->
+  <script src="config.js"></script>
+
+  <!-- ================================================================
+       DESIGN SYSTEM
+       Tailwind CDN + thème du gabarit (src/styles/tailwind.config.js).
+       Aucune donnée propre à un établissement n'est codée en dur ici.
+       ================================================================ -->
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script src="src/styles/tailwind.config.js"></script>
+
+  <!-- Typographies et icônes -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Manrope:wght@600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Styles globaux du design system -->
+  <link rel="stylesheet" href="src/styles/design-system.css">
+</head>
+
+<body class="bg-surface text-on-surface font-body antialiased min-h-screen flex flex-col overflow-x-hidden">
+  <a href="#main-content" class="skip-link">Aller au contenu principal</a>
+
+  <!-- Espace réservé sous l'en-tête fixé (h-16/h-20 + barre de navigation mobile h-11). -->
+  <div class="h-[108px] sm:h-[124px] lg:h-20 shrink-0" aria-hidden="true"></div>
+
+  <!-- ================================================================
+       BARRE DE DÉMONSTRATION MULTI-ÉTABLISSEMENTS (désactivée)
+       Pour la réactiver : décommenter le bloc ci-dessous et laisser
+       config.announcements.showProposalBanner à true.
+       ================================================================ -->
+  <!--
+  <div id="proposal-banner" class="bg-primary-deep text-on-primary-deep py-2.5 px-4 sm:px-6 border-b border-surface/15">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-4">
+      <div class="flex items-center gap-2">
+        <span class="w-2 h-2 rounded-full bg-turquoise" aria-hidden="true"></span>
+        <span id="proposal-banner-text" data-design-text-token="label-sm" class="font-label text-label-sm"></span>
+      </div>
+      <div class="flex flex-wrap items-center gap-2">
+        <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary-container">Tester un autre établissement (config.js) :</span>
+        <select id="preset-selector" onchange="switchProspect(this.value)" aria-label="Choisir un établissement de santé" class="max-w-[180px] sm:max-w-none rounded-md bg-surface text-primary-deep font-label text-label-sm px-3 py-1 border border-outline focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"></select>
+      </div>
+    </div>
+  </div>
+  -->
+
+  <!-- ================================================================
+       EMPLACEMENTS (SLOTS) DES COMPOSANTS MODULAIRES
+       Chaque fonction de rendu remplit son slot. Aucune donnée métier
+       n'est écrite en dur dans le HTML.
+       ================================================================ -->
+  <div id="slot-header"></div>
+
+  <main id="main-content" class="flex-1">
+    <div id="slot-hero"></div>
+    <div id="slot-specialties"></div>
+    <div id="slot-why-us"></div>
+    <div id="slot-team"></div>
+    <div id="slot-booking"></div>
+    <div id="slot-emergency"></div>
+    <div id="slot-practical"></div>
+    <div id="slot-contact"></div>
+  </main>
+
+  <div id="slot-footer"></div>
+  <div id="slot-whatsapp"></div>
+
+  <noscript>
+    <p class="max-w-3xl mx-auto my-8 px-4 font-body text-body-md text-on-surface">
+      Ce gabarit de démonstration nécessite JavaScript pour afficher les sections générées à partir de
+      <code>config.js</code> et <code>data.js</code>.
+    </p>
+  </noscript>
+
+  <!-- ================================================================
+       DONNÉES ET COMPOSANTS
+       config.js est chargé dans <head> (pour le thème). data.js doit être
+       chargé avant core.js. Chaque composant est un fichier autonome.
+       ================================================================ -->
+  <script src="data.js"></script>
+  <script src="src/js/core.js"></script>
+
+  <script src="src/js/components/header.js"></script>
+  <script src="src/js/components/hero.js"></script>
+  <script src="src/js/components/specialties.js"></script>
+  <script src="src/js/components/why-us.js"></script>
+  <script src="src/js/components/team.js"></script>
+  <script src="src/js/components/booking.js"></script>
+  <script src="src/js/components/emergency-banner.js"></script>
+  <script src="src/js/components/practical-info.js"></script>
+  <script src="src/js/components/contact.js"></script>
+  <script src="src/js/components/footer.js"></script>
+  <script src="src/js/components/whatsapp-fab.js"></script>
+
+  <script src="src/js/init.js"></script>
+</body>
+</html>

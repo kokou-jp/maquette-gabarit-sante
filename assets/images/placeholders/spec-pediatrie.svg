@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" role="img" aria-label="Pédiatrie">
+  <rect width="640" height="400" fill="#F4F8FC"/>
+  <circle cx="545" cy="90" r="130" fill="#20BFA9" opacity="0.14"/>
+  <circle cx="90" cy="340" r="110" fill="#20BFA9" opacity="0.16"/>
+  <g transform="translate(272 130)">
+    <rect width="96" height="96" rx="26" fill="#123B65"/>
+    <rect x="41" y="22" width="14" height="52" rx="6" fill="#fff"/>
+    <rect x="22" y="41" width="52" height="14" rx="6" fill="#fff"/>
+    <circle cx="78" cy="18" r="9" fill="#20BFA9"/>
+  </g>
+  <text x="320" y="290" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="26" font-weight="700" fill="#123B65">Pédiatrie</text>
+  <text x="320" y="320" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="16" fill="#526277">Visuel de démonstration</text>
+</svg>

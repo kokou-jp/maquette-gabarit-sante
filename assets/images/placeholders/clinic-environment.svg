@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="Environnement de soins">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#F4F8FC"/>
+      <stop offset="1" stop-color="#DCEAF8"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#bg)"/>
+  <circle cx="656" cy="144" r="180" fill="#20BFA9" opacity="0.12"/>
+  <circle cx="128" cy="491.99999999999994" r="132" fill="#20BFA9" opacity="0.14"/>
+  <g transform="translate(366 226)">
+    <rect width="68" height="68" rx="18" fill="#123B65"/>
+    <rect x="29" y="14" width="10" height="40" rx="4" fill="#fff"/>
+    <rect x="14" y="29" width="40" height="10" rx="4" fill="#fff"/>
+    <circle cx="55" cy="13" r="7" fill="#20BFA9"/>
+  </g>
+  <text x="50%" y="334" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="27" font-weight="700" fill="#123B65">Environnement de soins</text>
+  <text x="50%" y="362" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="19" fill="#526277">Visuel de démonstration — à remplacer</text>
+</svg>

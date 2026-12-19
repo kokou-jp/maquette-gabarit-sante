@@ -1,0 +1,12 @@
+{
+  "name": "gabarit-sante",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Gabarit de site web médical modulaire, responsive et réutilisable pour cliniques et établissements de santé.",
+  "type": "module",
+  "scripts": {
+    "start": "node scripts/serve.mjs",
+    "test": "node scripts/smoke-test.mjs",
+    "placeholders": "node scripts/generate-placeholders.mjs"
+  }
+}

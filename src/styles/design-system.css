@@ -1,0 +1,153 @@
+/* ==================================================================
+   design-system.css
+   ------------------------------------------------------------------
+   Styles globaux complémentaires à Tailwind.
+   Les couleurs de marque sont injectées en variables CSS par core.js
+   (applyTheme) à partir de config.js. Les valeurs ci-dessous sont les
+   valeurs de repli du gabarit.
+   ================================================================== */
+
+:root {
+  --clinic-primary: #1677C8;
+  --clinic-primary-deep: #123B65;
+  --clinic-turquoise: #20BFA9;
+  --clinic-surface: #FFFFFF;
+  --clinic-surface-tint: #F4F8FC;
+  --clinic-text-primary: #1C2B3A;
+  --clinic-text-secondary: #526277;
+  --clinic-whatsapp: #25D366;
+  --clinic-header-offset: 108px;
+
+  color-scheme: light;
+}
+
+@media (min-width: 640px) {
+  :root { --clinic-header-offset: 124px; }
+}
+
+@media (min-width: 1024px) {
+  :root { --clinic-header-offset: 80px; }
+}
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Respecte les préférences de réduction des animations. */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto !important; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Focus clavier visible et cohérent sur tous les éléments interactifs. */
+:where(a, button, input, textarea, select, [tabindex]):focus-visible {
+  outline: 2px solid var(--clinic-primary);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+::selection {
+  background: var(--clinic-turquoise);
+  color: #060606;
+}
+
+/* Lien d'évitement pour la navigation clavier / lecteurs d'écran. */
+.skip-link {
+  position: fixed;
+  top: 8px;
+  left: 8px;
+  z-index: 100;
+  transform: translateY(-160%);
+  transition: transform 150ms ease-out;
+  background: var(--clinic-primary-deep);
+  color: #fff;
+  padding: 10px 16px;
+  border-radius: 8px;
+  font-family: "Inter", sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.skip-link:focus { transform: translateY(0); }
+
+/* Compatibilité des utilitaires de texte (Tailwind CDN v3). */
+.text-balance { text-wrap: balance; }
+.text-pretty { text-wrap: pretty; }
+
+/* Masque la barre de défilement du menu mobile horizontal sans bloquer le scroll. */
+nav[aria-label="Navigation mobile"]::-webkit-scrollbar { display: none; }
+nav[aria-label="Navigation mobile"] { -ms-overflow-style: none; scrollbar-width: none; }
+
+/* Compense l'en-tête fixé lors des ancres, sur toutes les tailles d'écran. */
+section[id^="sec-"] { scroll-margin-top: calc(var(--clinic-header-offset) + 16px); }
+
+/* Bouton flottant WhatsApp. */
+.whatsapp-fab { width: 54px; height: 54px; }
+@media (min-width: 768px) { .whatsapp-fab { width: 58px; height: 58px; } }
+
+/* ------------------------------------------------------------------
+   Carrousel du héro
+   ------------------------------------------------------------------ */
+.hero-slide {
+  opacity: 0;
+  transition: opacity 700ms cubic-bezier(0.2, 0, 0, 1);
+}
+.hero-slide.is-active { opacity: 1; }
+
+.hero-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid #DCE3EF;
+  transition: width 250ms ease, background-color 250ms ease;
+}
+.hero-dot[aria-current="true"] {
+  width: 24px;
+  background: var(--clinic-primary);
+}
+
+/* ------------------------------------------------------------------
+   Scroll reveal
+   La classe .js-reveal n'est ajoutée que si IntersectionObserver est
+   disponible et que l'utilisateur n'a pas demandé moins d'animations :
+   sans JavaScript, le contenu reste visible.
+   ------------------------------------------------------------------ */
+.js-reveal [data-reveal] {
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity 600ms cubic-bezier(0.2, 0, 0, 1),
+    transform 600ms cubic-bezier(0.2, 0, 0, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+  will-change: opacity, transform;
+}
+.js-reveal [data-reveal].is-visible {
+  opacity: 1;
+  transform: none;
+  will-change: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-slide { transition: none; }
+  .js-reveal [data-reveal] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* Impression : masque les éléments de navigation et d'action. */
+@media print {
+  header, .whatsapp-fab, .skip-link, #slot-booking { display: none !important; }
+  body { background: #fff; }
+  [data-reveal] { opacity: 1 !important; transform: none !important; }
+}

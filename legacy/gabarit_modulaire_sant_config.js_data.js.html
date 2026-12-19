@@ -1,0 +1,859 @@
+<!DOCTYPE html><html lang="fr" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gabarit Modulaire Santé — config.js &amp; data.js</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'bleu-principal': '#1677C8',
+        'bleu-profond': '#123B65',
+        'turquoise': '#20BFA9',
+        'whatsapp': '#25D366',
+        'gris-bleute': '#F4F8FC',
+        'primary': '#1677C8',
+        'on-primary': '#FFFFFF',
+        'primary-deep': '#123B65',
+        'on-primary-deep': '#FFFFFF',
+        'primary-container': '#EAF1FF',
+        'on-primary-container': '#00325A',
+        'secondary': '#008676',
+        'on-secondary': '#060606',
+        'secondary-container': '#E6FAF6',
+        'on-secondary-container': '#003730',
+        'surface': '#FFFFFF',
+        'on-surface': '#1C2B3A',
+        'surface-tint': '#F4F8FC',
+        'on-surface-tint': '#1C2B3A',
+        'surface-container': '#F4F8FC',
+        'surface-container-high': '#EAF1FF',
+        'on-surface-variant': '#526277',
+        'outline': '#DCE3EF',
+        'outline-variant': '#E8EEF6',
+        'success': '#008676',
+        'on-success': '#060606',
+        'success-container': '#E6FAF6',
+        'on-success-container': '#003730',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFEDEA',
+        'on-error-container': '#410002',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        '2xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '48px',
+        'section-lg': '80px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Manrope"', 'sans-serif'],
+        'headline': ['"Manrope"', 'sans-serif'],
+        'title': ['"Manrope"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['17px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <script>/**
+ * config.js — Identité et configuration de l'établissement de santé
+ * Pour adapter le gabarit à un autre prospect (ISIS, Bonne Espérance,
+ * Sainte-Hélène, Sainte Catherine, St KISITO), modifiez uniquement ce fichier
+ * et data.js sans toucher aux composants HTML.
+ */
+globalThis.CLINIC_CONFIG = {
+  id: "sainte-helene",
+  identity: {
+    name: "Clinique Sainte-Hélène",
+    shortName: "Ste-Hélène",
+    since: "Lomé · Depuis 1984",
+    badge: "CLINIQUE SAINTE-HÉLÈNE · LOMÉ",
+    slogan: "Votre santé et celle de votre famille méritent les meilleurs soins.",
+    logoAccent: "#20BFA9",
+    logoPrimary: "#1677C8"
+  },
+  colors: {
+    primary: "#1677C8",
+    primaryDeep: "#123B65",
+    turquoise: "#20BFA9",
+    surface: "#FFFFFF",
+    surfaceTint: "#F4F8FC",
+    textPrimary: "#1C2B3A",
+    textSecondary: "#526277",
+    whatsapp: "#25D366"
+  },
+  contact: {
+    phones: ["+228 22 21 65 39", "+228 92 18 57 04"],
+    emergencyPhone: "+228 22 21 65 39",
+    whatsappNumber: "22890085449",
+    whatsappMessage: "Bonjour, je souhaite obtenir des informations sur la Clinique Sainte-Hélène.",
+    email: "contact@cliniquesaintehelene.com",
+    address: "03, Rue Sédomé, Quartier Tokoin Doulassamé — Lomé, Togo",
+    mapsUrl: "https://maps.google.com/?q=Clinique+Sainte+Helene+Lome+Togo",
+    mapsEmbedUrl: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3966.948384433447!2d1.2244611749897638!3d6.137637193849335!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x1023e1ec2b9a2f59%3A0x78ddd0008429ba93!2sCLINIQUE%20SAINTE%20HELENE!5e0!3m2!1sfr!2stg!4v1797587738950!5m2!1sfr!2stg"
+  },
+  hours: {
+    weekdays: "Lun – Ven : 08h30 – 18h30",
+    saturday: "Samedi : 08h30 – 13h00",
+    guard: "Sam. dès 13h00, Dim. & Jours fériés (24h/24)"
+  },
+  social: {
+    website: "https://www.cliniquesaintehelene.com/",
+    facebook: "",
+    linkedin: ""
+  },
+  hero: {
+    title: "Votre santé et celle de votre famille méritent les meilleurs soins.",
+    description: "Une prise en charge médicale attentive, des spécialités adaptées et un accompagnement centré sur votre bien-être et celui de vos proches.",
+    ctaPrimary: "Prendre rendez-vous",
+    ctaSecondary: "Découvrir nos spécialités",
+    emergencyTitle: "Une urgence médicale ?",
+    emergencyDesc: "Notre service des urgences vous accueille 24h/24 et 7j/7.",
+    emergencyCta: "Appeler les urgences",
+    image: "../../images/hero_consultation.jpg",
+    floatingCard1: { title: "Urgences disponibles 24h/24", subtitle: "Accueil sans rendez-vous" },
+    floatingCard2: { title: "Une prise en charge attentive", subtitle: "Pédiatrie, médecine & maternité" }
+  },
+  announcements: {
+    showProposalBanner: true,
+    proposalBannerText: "PROPOSITION DE REFONTE — GABARIT MODULAIRE (config.js + data.js)",
+    footerBadge: "Proposition de refonte"
+  },
+  sections: {
+    specialties: true,
+    whyUs: true,
+    team: true,
+    booking: true,
+    emergencyBanner: true,
+    practicalInfo: true,
+    contact: true,
+    whatsappFab: true
+  }
+};
+
+/**
+ * Exemples de configurations prêtes à l'emploi pour illustrer la réutilisabilité
+ * du même gabarit sur d'autres établissements de santé (données EXEMPLE).
+ */
+globalThis.CLINIC_PRESETS = {
+  "sainte-helene": globalThis.CLINIC_CONFIG,
+  "isis": {
+    ...globalThis.CLINIC_CONFIG,
+    id: "isis",
+    identity: {
+      name: "Clinique ISIS",
+      shortName: "ISIS",
+      since: "Lomé · Modèle EXEMPLE",
+      badge: "CLINIQUE ISIS · LOMÉ (EXEMPLE)",
+      slogan: "Des soins modernes et humains au service de votre santé.",
+      logoAccent: "#20BFA9",
+      logoPrimary: "#0F6CBD"
+    },
+    colors: { ...globalThis.CLINIC_CONFIG.colors, primary: "#0F6CBD", primaryDeep: "#0B3258", turquoise: "#14B8A6" },
+    contact: {
+      ...globalThis.CLINIC_CONFIG.contact,
+      phones: ["+228 22 00 00 01 (EXEMPLE)"],
+      emergencyPhone: "+228 22 00 00 01",
+      whatsappMessage: "Bonjour, je souhaite obtenir des informations sur la Clinique ISIS.",
+      email: "contact@clinique-isis-exemple.tg",
+      address: "Quartier Administratif — Lomé, Togo (EXEMPLE)"
+    }
+  },
+  "bonne-esperance": {
+    ...globalThis.CLINIC_CONFIG,
+    id: "bonne-esperance",
+    identity: {
+      name: "Clinique Bonne Espérance",
+      shortName: "Bonne Espérance",
+      since: "Lomé · Modèle EXEMPLE",
+      badge: "CLINIQUE BONNE ESPÉRANCE · LOMÉ (EXEMPLE)",
+      slogan: "Votre bien-être et celui de vos proches en toute sérénité.",
+      logoAccent: "#20BFA9",
+      logoPrimary: "#1565C0"
+    },
+    colors: { ...globalThis.CLINIC_CONFIG.colors, primary: "#1565C0", primaryDeep: "#0D3B66", turquoise: "#20BFA9" },
+    contact: {
+      ...globalThis.CLINIC_CONFIG.contact,
+      phones: ["+228 22 00 00 02 (EXEMPLE)"],
+      emergencyPhone: "+228 22 00 00 02",
+      whatsappMessage: "Bonjour, je souhaite obtenir des informations sur la Clinique Bonne Espérance.",
+      email: "contact@bonne-esperance-exemple.tg",
+      address: "Tokoin — Lomé, Togo (EXEMPLE)"
+    }
+  },
+  "sainte-catherine": {
+    ...globalThis.CLINIC_CONFIG,
+    id: "sainte-catherine",
+    identity: {
+      name: "Clinique Sainte Catherine",
+      shortName: "Ste Catherine",
+      since: "Lomé · Modèle EXEMPLE",
+      badge: "CLINIQUE SAINTE CATHERINE · LOMÉ (EXEMPLE)",
+      slogan: "L'écoute et l'expertise médicale pour toute la famille.",
+      logoAccent: "#20BFA9",
+      logoPrimary: "#1677C8"
+    },
+    colors: { ...globalThis.CLINIC_CONFIG.colors, primary: "#1677C8", primaryDeep: "#123B65", turquoise: "#0EA5E9" },
+    contact: {
+      ...globalThis.CLINIC_CONFIG.contact,
+      phones: ["+228 22 00 00 03 (EXEMPLE)"],
+      emergencyPhone: "+228 22 00 00 03",
+      whatsappMessage: "Bonjour, je souhaite obtenir des informations sur la Clinique Sainte Catherine.",
+      email: "contact@sainte-catherine-exemple.tg",
+      address: "Bè / Lomé, Togo (EXEMPLE)"
+    }
+  },
+  "st-kisito": {
+    ...globalThis.CLINIC_CONFIG,
+    id: "st-kisito",
+    identity: {
+      name: "Clinique St KISITO",
+      shortName: "St KISITO",
+      since: "Lomé · Modèle EXEMPLE",
+      badge: "CLINIQUE ST KISITO · LOMÉ (EXEMPLE)",
+      slogan: "Proximité, accueil attentif et soins pluridisciplinaires.",
+      logoAccent: "#20BFA9",
+      logoPrimary: "#1D4ED8"
+    },
+    colors: { ...globalThis.CLINIC_CONFIG.colors, primary: "#1D4ED8", primaryDeep: "#1E3A8A", turquoise: "#20BFA9" },
+    contact: {
+      ...globalThis.CLINIC_CONFIG.contact,
+      phones: ["+228 22 00 00 04 (EXEMPLE)"],
+      emergencyPhone: "+228 22 00 00 04",
+      whatsappMessage: "Bonjour, je souhaite obtenir des informations sur la Clinique St KISITO.",
+      email: "contact@st-kisito-exemple.tg",
+      address: "Agoè — Lomé, Togo (EXEMPLE)"
+    }
+  }
+};
+</script>
+  <script>/**
+ * data.js — Contenu dynamique du gabarit santé
+ * Centralise les spécialités, services, médecins, créneaux, arguments et
+ * informations pratiques. Aucune donnée spécifique n'est écrite dans les composants.
+ */
+globalThis.CLINIC_DATA = {
+  navigation: [
+    { id: "accueil", label: "Accueil" },
+    { id: "clinique", label: "La clinique" },
+    { id: "specialites", label: "Spécialités" },
+    { id: "equipe", label: "Notre équipe" },
+    { id: "rendez-vous", label: "Rendez-vous" },
+    { id: "contact", label: "Contact" }
+  ],
+  specialtiesSection: {
+    title: "Des soins adaptés à chaque étape de votre vie",
+    description: "Découvrez nos spécialités et accédez rapidement aux services qui répondent à vos besoins de santé."
+  },
+  specialties: [
+    {
+      id: "pediatrie",
+      name: "Pédiatrie",
+      icon: "baby",
+      image: "../../images/spec_pediatrie.jpg",
+      shortDesc: "Suivi du nourrisson, de l'enfant et de l'adolescent : consultations pédiatriques et accompagnement des parents."
+    },
+    {
+      id: "medecine-generale",
+      name: "Médecine générale",
+      icon: "stethoscope",
+      image: "../../images/spec_medecine_generale.jpg",
+      shortDesc: "Prise en charge globale du patient adulte et de la famille : consultations, bilans de santé et suivi durable."
+    },
+    {
+      id: "gynecologie",
+      name: "Gynécologie-obstétrique",
+      icon: "heart-pulse",
+      image: "../../images/spec_gynecologie.jpg",
+      shortDesc: "Suivi gynécologique, bilans, dépistages et accompagnement obstétrical avant et après la naissance."
+    },
+    {
+      id: "examens",
+      name: "Centre d'examens",
+      icon: "microscope",
+      image: "../../images/spec_examens.jpg",
+      shortDesc: "Laboratoire d'analyses médicales, imagerie, radiographie, échographie et électrocardiogramme sur place."
+    }
+  ],
+  whyUs: {
+    title: "Une clinique qui place l'humain au cœur des soins",
+    image: "../../images/clinic_environment.jpg",
+    arguments: [
+      {
+        title: "Une expérience médicale reconnue",
+        desc: "Une pratique médicale structurée et reconnue au service des patients et des familles.",
+        icon: "award"
+      },
+      {
+        title: "Une prise en charge multidisciplinaire",
+        desc: "Consultations, imagerie, laboratoire d'analyses et hospitalisation coordonnés au même endroit.",
+        icon: "layers"
+      },
+      {
+        title: "Un accompagnement humain et attentif",
+        desc: "Écoute, pédagogie et accueil chaleureux pour rassurer chaque patient à chaque visite.",
+        icon: "smile"
+      },
+      {
+        title: "Une disponibilité pour les urgences",
+        desc: "Une équipe de garde mobilisée 24h/24 et 7j/7 pour répondre sans délai aux situations urgentes.",
+        icon: "shield-plus"
+      }
+    ]
+  },
+  team: {
+    title: "Des professionnels engagés pour votre santé",
+    description: "Une équipe médicale et paramédicale mobilisée pour vous accompagner avec attention et professionnalisme.",
+    demoNotice: "Fiches de démonstration (EXEMPLE)",
+    members: [
+      { name: "Dr. K. Mensah", role: "Pédiatre (Exemple)", specialty: "Pédiatrie", availability: "Lun – Ven · 08h30 – 16h30 (Exemple)", image: "../../images/doctor_1.jpg", isExample: true },
+      { name: "Dr. A. Lawson", role: "Médecin généraliste (Exemple)", specialty: "Médecine générale", availability: "Lun – Sam · 08h30 – 13h00 (Exemple)", image: "../../images/doctor_2.jpg", isExample: true },
+      { name: "Dr. E. Amouzou", role: "Gynécologue-obstétricien (Exemple)", specialty: "Gynécologie-obstétrique", availability: "Mar – Sam · Sur rendez-vous (Exemple)", image: "../../images/doctor_3.jpg", isExample: true },
+      { name: "Dr. S. Kossi", role: "Biologie & Examens (Exemple)", specialty: "Centre d'examens", availability: "Lun – Ven · 07h30 – 17h00 (Exemple)", image: "../../images/doctor_4.jpg", isExample: true }
+    ]
+  },
+  booking: {
+    badge: "SIMULATION INTERACTIVE · EXEMPLE",
+    title: "Prenez rendez-vous en quelques étapes",
+    description: "Simplifiez votre parcours de soins en choisissant votre spécialité et votre créneau de consultation.",
+    demoNotice: "Ce parcours est une simulation visuelle de démonstration. Aucune donnée personnelle ou médicale réelle n'est enregistrée.",
+    dates: ["Jeudi 17 déc. 2026", "Vendredi 18 déc. 2026", "Samedi 19 déc. 2026"],
+    slots: ["09h00", "10h30", "11h30", "14h30", "15h30", "16h30"]
+  },
+  emergencyBanner: {
+    title: "Une urgence médicale ? Nous sommes là pour vous.",
+    description: "Notre service des urgences est disponible 24h/24 et 7j/7.",
+    cta: "Appeler les urgences"
+  },
+  practicalInfo: {
+    title: "Informations pratiques",
+    subtitle: "Données configurées dans config.js — à confirmer avant mise en ligne."
+  },
+  contactSection: {
+    title: "Nous sommes à votre écoute",
+    description: "Une question sur nos spécialités, nos horaires ou votre venue ? Notre accueil vous répond avec attention.",
+    demoNotice: "Formulaire de démonstration non fonctionnel"
+  },
+  footer: {
+    description: "Établissement médical pluridisciplinaire au service de la santé de l'enfant, de la femme et de toute la famille.",
+    legal: "Mentions légales",
+    privacy: "Politique de confidentialité"
+  }
+};
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    [hidden] { display: none !important; }
+    .whatsapp-fab { width: 54px; height: 54px; }
+    @media (min-width: 768px) { .whatsapp-fab { width: 58px; height: 58px; } }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Barre de démonstration multi-établissements (pilote config.js) -->
+  <div class="bg-primary-deep text-on-primary-deep py-2.5 px-6 border-b border-surface/15">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-4">
+      <div class="flex items-center gap-2">
+        <span class="w-2 h-2 rounded-full bg-turquoise" aria-hidden="true"></span>
+        <span id="proposal-banner-text" data-design-text-token="label-sm" class="font-label text-label-sm"></span>
+      </div>
+      <div class="flex items-center gap-2">
+        <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary-container">Tester un autre établissement (config.js) :</span>
+        <select id="preset-selector" onchange="switchProspect(this.value)" aria-label="Choisir un établissement de santé" class="rounded-md bg-surface text-primary-deep font-label text-label-sm px-3 py-1 border border-outline focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          <option value="sainte-helene">Clinique Sainte-Hélène</option>
+          <option value="isis">Clinique ISIS (Exemple)</option>
+          <option value="bonne-esperance">Clinique Bonne Espérance (Exemple)</option>
+          <option value="sainte-catherine">Clinique Sainte Catherine (Exemple)</option>
+          <option value="st-kisito">Clinique St KISITO (Exemple)</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <!-- Conteneurs de composants modulaires (aucune donnée écrite en dur) -->
+  <div id="slot-header"></div>
+  <main class="flex-1">
+    <div id="slot-hero"></div>
+    <div id="slot-specialties"></div>
+    <div id="slot-why-us"></div>
+    <div id="slot-team"></div>
+    <div id="slot-booking"></div>
+    <div id="slot-emergency"></div>
+    <div id="slot-practical"></div>
+    <div id="slot-contact"></div>
+  </main>
+  <div id="slot-footer"></div>
+  <div id="slot-whatsapp"></div>
+
+  <script data-stitch-original-script="d6f569058df5882e===../../images/lome_map_visual.jpg">
+    let activeConfig = globalThis.CLINIC_CONFIG;
+    const activeData = globalThis.CLINIC_DATA;
+    let bookingState = { step: 1, spec: "", date: "", slot: "" };
+
+    function esc(str) {
+      return String(str ?? "").replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;" }[m]));
+    }
+
+    function renderHeader(cfg, data) {
+      const navHtml = data.navigation.map(item =>
+        `<a href="#sec-${esc(item.id)}" class="font-label text-label-md text-on-surface hover:text-primary transition-colors duration-state-change">${esc(item.label)}</a>`
+      ).join("");
+
+      document.getElementById("slot-header").innerHTML = `
+        <header class="sticky top-0 z-40 bg-surface border-b border-outline-variant">
+          <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between gap-6">
+            <a href="#sec-accueil" class="flex items-center gap-3 shrink-0">
+              <div class="w-10 h-10 rounded-md bg-primary-container flex items-center justify-center shrink-0">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <rect x="10" y="3" width="4" height="18" rx="1.5" fill="${esc(cfg.identity.logoPrimary)}"/>
+                  <rect x="3" y="10" width="18" height="4" rx="1.5" fill="${esc(cfg.identity.logoPrimary)}"/>
+                  <circle cx="18.5" cy="5.5" r="2.5" fill="${esc(cfg.identity.logoAccent)}"/>
+                </svg>
+              </div>
+              <div class="flex flex-col">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-primary-deep leading-tight">${esc(cfg.identity.name)}</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">${esc(cfg.identity.since)}</span>
+              </div>
+            </a>
+            <nav aria-label="Navigation principale" class="hidden lg:flex items-center gap-6">${navHtml}</nav>
+            <a href="#sec-rendez-vous" class="inline-flex items-center gap-2 bg-primary text-on-primary px-5 py-2.5 rounded-md shadow-sm hover:bg-primary-deep transition-colors duration-state-change">
+              <i data-lucide="calendar-check" class="w-4 h-4" aria-hidden="true"></i>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">${esc(cfg.hero.ctaPrimary)}</span>
+            </a>
+          </div>
+        </header>`;
+    }
+
+    function renderHero(cfg) {
+      document.getElementById("slot-hero").innerHTML = `
+        <section id="sec-accueil" class="bg-surface py-section-lg">
+          <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+            <div class="lg:col-span-6 flex flex-col gap-6">
+              <div>
+                <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-primary-container text-on-primary-container border border-outline">
+                  <span class="w-2 h-2 rounded-full bg-turquoise" aria-hidden="true"></span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm">${esc(cfg.identity.badge)}</span>
+                </span>
+              </div>
+              <h1 data-design-text-token="display-lg" class="font-display text-display-lg text-primary-deep text-balance">${esc(cfg.hero.title)}</h1>
+              <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface-variant max-w-prose text-pretty">${esc(cfg.hero.description)}</p>
+              <div class="flex flex-wrap items-center gap-4">
+                <a href="#sec-rendez-vous" class="inline-flex items-center gap-2 bg-primary text-on-primary px-6 py-3.5 rounded-md shadow-sm hover:bg-primary-deep">
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg">${esc(cfg.hero.ctaPrimary)}</span>
+                  <i data-lucide="arrow-right" class="w-4 h-4" aria-hidden="true"></i>
+                </a>
+                <a href="#sec-specialites" class="inline-flex items-center gap-2 bg-surface text-primary border border-outline px-6 py-3.5 rounded-md hover:bg-primary-container">
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg">${esc(cfg.hero.ctaSecondary)}</span>
+                </a>
+              </div>
+              <div class="bg-surface-tint border border-outline rounded-2xl p-5 flex items-center justify-between gap-4">
+                <div class="flex items-start gap-3.5">
+                  <div class="w-11 h-11 rounded-lg bg-primary-deep text-on-primary-deep flex items-center justify-center shrink-0">
+                    <i data-lucide="ambulance" class="w-5 h-5 text-turquoise" aria-hidden="true"></i>
+                  </div>
+                  <div>
+                    <span data-design-text-token="title-md" class="font-title text-title-md text-primary-deep block">${esc(cfg.hero.emergencyTitle)}</span>
+                    <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">${esc(cfg.hero.emergencyDesc)}</p>
+                  </div>
+                </div>
+                <a href="tel:${esc(cfg.contact.emergencyPhone.replace(/\s+/g, ""))}" class="inline-flex items-center gap-2 bg-primary-deep text-on-primary-deep px-4 py-2.5 rounded-md shrink-0">
+                  <i data-lucide="phone-call" class="w-4 h-4 text-turquoise" aria-hidden="true"></i>
+                  <span data-design-text-token="label-md" class="font-label text-label-md">${esc(cfg.hero.emergencyCta)}</span>
+                </a>
+              </div>
+            </div>
+            <div class="lg:col-span-6 relative">
+              <div class="rounded-2xl overflow-hidden shadow-md border border-outline-variant bg-surface-tint">
+                <img src="${esc(cfg.hero.image)}" alt="${esc(cfg.identity.name)}" class="w-full h-[460px] object-cover">
+              </div>
+              <div class="absolute top-6 -left-4 bg-surface border border-outline-variant rounded-xl p-4 shadow-md flex items-center gap-3">
+                <div class="w-10 h-10 rounded-lg bg-secondary-container text-on-secondary-container flex items-center justify-center shrink-0">
+                  <i data-lucide="clock" class="w-5 h-5" aria-hidden="true"></i>
+                </div>
+                <div>
+                  <p data-design-text-token="label-md" class="font-label text-label-md text-primary-deep">${esc(cfg.hero.floatingCard1.title)}</p>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">${esc(cfg.hero.floatingCard1.subtitle)}</p>
+                </div>
+              </div>
+              <div class="absolute -bottom-5 right-6 bg-surface border border-outline-variant rounded-xl p-4 shadow-md flex items-center gap-3">
+                <div class="w-10 h-10 rounded-lg bg-primary-container text-primary flex items-center justify-center shrink-0">
+                  <i data-lucide="heart-handshake" class="w-5 h-5" aria-hidden="true"></i>
+                </div>
+                <div>
+                  <p data-design-text-token="label-md" class="font-label text-label-md text-primary-deep">${esc(cfg.hero.floatingCard2.title)}</p>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">${esc(cfg.hero.floatingCard2.subtitle)}</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>`;
+    }
+
+    function renderSpecialties(cfg, data) {
+      if (!cfg.sections.specialties) { document.getElementById("slot-specialties").innerHTML = ""; return; }
+      const cards = data.specialties.map(s => `
+        <article class="bg-surface border border-outline-variant rounded-2xl overflow-hidden shadow-sm flex flex-col h-full">
+          <img src="${esc(s.image)}" alt="${esc(s.name)}" class="w-full h-48 object-cover">
+          <div class="p-6 flex flex-col justify-between flex-1 gap-4">
+            <div class="flex flex-col gap-2">
+              <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-lg bg-primary-container text-primary flex items-center justify-center shrink-0">
+                  <i data-lucide="${esc(s.icon)}" class="w-5 h-5" aria-hidden="true"></i>
+                </div>
+                <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-primary-deep">${esc(s.name)}</h3>
+              </div>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">${esc(s.shortDesc)}</p>
+            </div>
+            <footer class="pt-4 border-t border-outline-variant flex items-center justify-between">
+              <a href="#sec-rendez-vous" onclick="selectSpecFromCard('${esc(s.name)}')" class="inline-flex items-center gap-2 bg-primary text-on-primary px-4 py-2 rounded-md font-label text-label-md hover:bg-primary-deep">${esc(cfg.hero.ctaPrimary)}</a>
+            </footer>
+          </div>
+        </article>`).join("");
+
+      document.getElementById("slot-specialties").innerHTML = `
+        <section id="sec-specialites" class="bg-surface py-section-lg border-t border-outline-variant">
+          <div class="max-w-7xl mx-auto px-6 flex flex-col gap-10">
+            <div class="max-w-2xl flex flex-col gap-3">
+              <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-primary-deep">${esc(data.specialtiesSection.title)}</h2>
+              <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface-variant">${esc(data.specialtiesSection.description)}</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch">${cards}</div>
+          </div>
+        </section>`;
+    }
+
+    function renderWhyUs(cfg, data) {
+      if (!cfg.sections.whyUs) { document.getElementById("slot-why-us").innerHTML = ""; return; }
+      const args = data.whyUs.arguments.map(a => `
+        <div class="bg-surface border border-outline-variant rounded-xl p-5 flex items-start gap-4">
+          <div class="w-10 h-10 rounded-lg bg-primary-container text-primary flex items-center justify-center shrink-0">
+            <i data-lucide="${esc(a.icon)}" class="w-5 h-5" aria-hidden="true"></i>
+          </div>
+          <div>
+            <h3 data-design-text-token="title-md" class="font-title text-title-md text-primary-deep">${esc(a.title)}</h3>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant mt-1">${esc(a.desc)}</p>
+          </div>
+        </div>`).join("");
+
+      document.getElementById("slot-why-us").innerHTML = `
+        <section id="sec-clinique" class="bg-surface-tint py-section-lg">
+          <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+            <div class="lg:col-span-6 rounded-2xl overflow-hidden shadow-md border border-outline-variant bg-surface">
+              <img src="${esc(data.whyUs.image)}" alt="${esc(cfg.identity.name)}" class="w-full h-[440px] object-cover">
+            </div>
+            <div class="lg:col-span-6 flex flex-col gap-6">
+              <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-primary-deep">${esc(data.whyUs.title)}</h2>
+              <div class="grid grid-cols-1 gap-4">${args}</div>
+            </div>
+          </div>
+        </section>`;
+    }
+
+    function renderTeam(cfg, data) {
+      if (!cfg.sections.team) { document.getElementById("slot-team").innerHTML = ""; return; }
+      const members = data.team.members.map(m => `
+        <article class="bg-surface border border-outline-variant rounded-2xl overflow-hidden shadow-sm flex flex-col h-full">
+          <div class="relative">
+            <img src="${esc(m.image)}" alt="${esc(m.name)}" class="w-full h-60 object-cover">
+            ${m.isExample ? `<span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-surface text-primary-deep border border-outline font-label text-label-sm">EXEMPLE</span>` : ""}
+          </div>
+          <div class="p-5 flex flex-col justify-between flex-1 gap-4">
+            <div>
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-primary-deep">${esc(m.name)}</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-primary mt-0.5">${esc(m.role)}</p>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant mt-1">${esc(m.availability)}</p>
+            </div>
+            <a href="#sec-rendez-vous" onclick="selectSpecFromCard('${esc(m.specialty)}')" class="w-full text-center bg-primary-container text-on-primary-container py-2.5 rounded-md font-label text-label-md hover:bg-primary hover:text-on-primary transition-colors">${esc(cfg.hero.ctaPrimary)}</a>
+          </div>
+        </article>`).join("");
+
+      document.getElementById("slot-team").innerHTML = `
+        <section id="sec-equipe" class="bg-surface py-section-lg">
+          <div class="max-w-7xl mx-auto px-6 flex flex-col gap-10">
+            <div class="flex flex-wrap items-end justify-between gap-4">
+              <div class="max-w-2xl flex flex-col gap-2">
+                <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-primary-deep">${esc(data.team.title)}</h2>
+                <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface-variant">${esc(data.team.description)}</p>
+              </div>
+              <span class="px-3 py-1.5 rounded-full bg-surface-tint border border-outline font-label text-label-sm text-on-surface-variant">${esc(data.team.demoNotice)}</span>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-6 items-stretch">${members}</div>
+          </div>
+        </section>`;
+    }
+
+    function renderBooking(cfg, data) {
+      if (!cfg.sections.booking) { document.getElementById("slot-booking").innerHTML = ""; return; }
+      if (!bookingState.spec) bookingState.spec = data.specialties[0]?.name || "";
+      if (!bookingState.date) bookingState.date = data.booking.dates[1] || data.booking.dates[0] || "";
+      if (!bookingState.slot) bookingState.slot = data.booking.slots[0] || "";
+
+      const specBtns = data.specialties.map(s => {
+        const active = bookingState.spec === s.name;
+        return `<button type="button" onclick="bookingState.spec='${esc(s.name)}'; renderBooking(activeConfig, activeData); if(window.lucide) lucide.createIcons();" class="text-left p-4 rounded-xl border ${active ? "bg-primary-container border-2 border-primary text-primary-deep" : "bg-surface border-outline text-on-surface"} font-label text-label-lg">${esc(s.name)}</button>`;
+      }).join("");
+
+      const dateBtns = data.booking.dates.map(d => {
+        const active = bookingState.date === d;
+        return `<button type="button" onclick="bookingState.date='${esc(d)}'; renderBooking(activeConfig, activeData); if(window.lucide) lucide.createIcons();" class="px-3 py-2 rounded-md border font-label text-label-sm ${active ? "bg-primary text-on-primary border-primary" : "bg-surface text-on-surface border-outline"}">${esc(d)}</button>`;
+      }).join("");
+
+      const slotBtns = data.booking.slots.map(t => {
+        const active = bookingState.slot === t;
+        return `<button type="button" onclick="bookingState.slot='${esc(t)}'; renderBooking(activeConfig, activeData); if(window.lucide) lucide.createIcons();" class="py-2 rounded-md border font-label text-label-md tabular-nums ${active ? "bg-primary text-on-primary border-primary" : "bg-surface text-on-surface border-outline"}">${esc(t)}</button>`;
+      }).join("");
+
+      const confirmHtml = bookingState.step === 4 ? `
+        <div class="text-center flex flex-col items-center gap-4 py-4">
+          <div class="w-14 h-14 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center">
+            <i data-lucide="check-circle-2" class="w-7 h-7 text-turquoise" aria-hidden="true"></i>
+          </div>
+          <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-primary-deep">Votre demande de rendez-vous a bien été enregistrée</h3>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">${esc(cfg.identity.name)} · ${esc(bookingState.spec)} · ${esc(bookingState.date)} à ${esc(bookingState.slot)} (EXEMPLE)</p>
+          <button type="button" onclick="bookingState.step=1; renderBooking(activeConfig, activeData); if(window.lucide) lucide.createIcons();" class="bg-primary text-on-primary px-5 py-2.5 rounded-md font-label text-label-md">Nouvelle simulation</button>
+        </div>` : `
+        <div class="flex flex-col gap-5">
+          <div>
+            <p class="font-label text-label-md text-primary-deep mb-2">1. Spécialité</p>
+            <div class="grid grid-cols-2 gap-3">${specBtns}</div>
+          </div>
+          <div>
+            <p class="font-label text-label-md text-primary-deep mb-2">2. Date &amp; créneau (EXEMPLE)</p>
+            <div class="flex flex-wrap gap-2 mb-3">${dateBtns}</div>
+            <div class="grid grid-cols-3 md:grid-cols-6 gap-2">${slotBtns}</div>
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <input type="text" placeholder="Nom &amp; Prénom (Simulation)" class="rounded-md border border-outline px-4 py-2.5 text-body-md">
+            <input type="tel" placeholder="Téléphone" class="rounded-md border border-outline px-4 py-2.5 text-body-md">
+          </div>
+          <div class="flex items-center justify-between pt-2 border-t border-outline-variant">
+            <span class="font-body text-body-sm text-on-surface-variant">${esc(data.booking.demoNotice)}</span>
+            <button type="button" onclick="bookingState.step=4; renderBooking(activeConfig, activeData); if(window.lucide) lucide.createIcons();" class="bg-primary text-on-primary px-6 py-3 rounded-md font-label text-label-lg hover:bg-primary-deep">Confirmer ma demande</button>
+          </div>
+        </div>`;
+
+      document.getElementById("slot-booking").innerHTML = `
+        <section id="sec-rendez-vous" class="bg-surface-tint py-section-lg border-t border-outline-variant">
+          <div class="max-w-5xl mx-auto px-6 flex flex-col gap-6">
+            <div class="text-center max-w-2xl mx-auto flex flex-col gap-2">
+              <span class="px-3 py-1 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm w-fit mx-auto">${esc(data.booking.badge)}</span>
+              <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-primary-deep">${esc(data.booking.title)}</h2>
+              <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface-variant">${esc(data.booking.description)}</p>
+            </div>
+            <div class="bg-surface border border-outline-variant rounded-2xl shadow-md p-8">${confirmHtml}</div>
+          </div>
+        </section>`;
+    }
+
+    function renderEmergencyBanner(cfg, data) {
+      if (!cfg.sections.emergencyBanner) { document.getElementById("slot-emergency").innerHTML = ""; return; }
+      document.getElementById("slot-emergency").innerHTML = `
+        <section class="bg-primary-deep text-on-primary-deep py-14">
+          <div class="max-w-7xl mx-auto px-6 flex flex-wrap items-center justify-between gap-8">
+            <div>
+              <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-primary-deep">${esc(data.emergencyBanner.title)}</h2>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-primary-container mt-1">${esc(data.emergencyBanner.description)}</p>
+            </div>
+            <div class="flex items-center gap-6">
+              <div class="text-right">
+                <span class="font-label text-label-sm text-secondary-container block">Ligne directe</span>
+                <span class="font-headline text-headline-md text-on-primary-deep tabular-nums">${esc(cfg.contact.emergencyPhone)}</span>
+              </div>
+              <a href="tel:${esc(cfg.contact.emergencyPhone.replace(/\s+/g, ""))}" class="inline-flex items-center gap-2 bg-turquoise text-on-secondary px-6 py-3.5 rounded-md font-label text-label-lg">
+                <i data-lucide="phone" class="w-4 h-4" aria-hidden="true"></i>
+                <span>${esc(data.emergencyBanner.cta)}</span>
+              </a>
+            </div>
+          </div>
+        </section>`;
+    }
+
+    function renderPracticalInfo(cfg, data) {
+      if (!cfg.sections.practicalInfo) { document.getElementById("slot-practical").innerHTML = ""; return; }
+      document.getElementById("slot-practical").innerHTML = `
+        <section class="bg-surface py-section-lg border-b border-outline-variant">
+          <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+            <div class="lg:col-span-6 flex flex-col gap-5">
+              <div>
+                <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-primary-deep">${esc(data.practicalInfo.title)}</h2>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant mt-1">${esc(data.practicalInfo.subtitle)}</p>
+              </div>
+              <div class="grid grid-cols-2 gap-4">
+                <div class="bg-surface-tint border border-outline-variant rounded-xl p-4">
+                  <p class="font-label text-label-md text-primary-deep mb-1">Adresse</p>
+                  <p class="font-body text-body-sm text-on-surface-variant">${esc(cfg.contact.address)}</p>
+                </div>
+                <div class="bg-surface-tint border border-outline-variant rounded-xl p-4">
+                  <p class="font-label text-label-md text-primary-deep mb-1">Téléphones</p>
+                  <p class="font-body text-body-sm text-on-surface-variant tabular-nums">${cfg.contact.phones.map(esc).join("<br>")}</p>
+                </div>
+                <div class="bg-surface-tint border border-outline-variant rounded-xl p-4">
+                  <p class="font-label text-label-md text-primary-deep mb-1">Consultations</p>
+                  <p class="font-body text-body-sm text-on-surface-variant tabular-nums">${esc(cfg.hours.weekdays)}<br>${esc(cfg.hours.saturday)}</p>
+                </div>
+                <div class="bg-surface-tint border border-outline-variant rounded-xl p-4">
+                  <p class="font-label text-label-md text-primary-deep mb-1">Gardes</p>
+                  <p class="font-body text-body-sm text-on-surface-variant">${esc(cfg.hours.guard)}</p>
+                </div>
+              </div>
+            </div>
+            <div class="lg:col-span-6 flex flex-col gap-4">
+              <div class="rounded-2xl overflow-hidden border border-outline-variant shadow-sm bg-surface-tint">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrCjmv2JBI2WINA8Qbvxx5SUDa2EMity_IRzeUbpnyq1xkq1qVVMACEKXjRPgnMZ0GCR2IWenQcBs1nSBYi1zyVF6SqN0drsAhVAefTcgU8mLGFjmcBso5Jr90lQW-ksYt1OXhsGShEGMEYpBZeYplH1PvZSl8dLBMGmSyh3IvWtyvjg4iVA6K1LEuICO20iq5TcL4js-DoJpCY9RF334tUk4OxpNk-6c_pAPJv9pn9jWtlNP0UGJep3mco" alt="Localisation ${esc(cfg.identity.name)}" class="w-full h-72 object-cover">
+              </div>
+              <div class="flex justify-end">
+                <a href="${esc(cfg.contact.mapsUrl)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 bg-surface text-primary border border-outline px-5 py-2.5 rounded-md font-label text-label-md hover:bg-primary-container">
+                  <i data-lucide="navigation" class="w-4 h-4" aria-hidden="true"></i>
+                  <span>Voir l'itinéraire sur Google Maps</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </section>`;
+    }
+
+    function renderContact(cfg, data) {
+      if (!cfg.sections.contact) { document.getElementById("slot-contact").innerHTML = ""; return; }
+      document.getElementById("slot-contact").innerHTML = `
+        <section id="sec-contact" class="bg-surface-tint py-section-lg">
+          <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+            <div class="lg:col-span-5 flex flex-col gap-4">
+              <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-primary-deep">${esc(data.contactSection.title)}</h2>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">${esc(data.contactSection.description)}</p>
+              <div class="bg-surface border border-outline-variant rounded-xl p-5 flex flex-col gap-2">
+                <p class="font-body text-body-sm text-on-surface tabular-nums"><strong>Tél :</strong> ${esc(cfg.contact.phones[0])}</p>
+                <p class="font-body text-body-sm text-on-surface"><strong>Email :</strong> ${esc(cfg.contact.email)}</p>
+                <p class="font-body text-body-sm text-on-surface"><strong>Adresse :</strong> ${esc(cfg.contact.address)}</p>
+              </div>
+            </div>
+            <div class="lg:col-span-7 bg-surface border border-outline-variant rounded-2xl p-8 shadow-sm">
+              <div class="flex items-center justify-between mb-4">
+                <span class="font-title text-title-md text-primary-deep">Envoyer un message</span>
+                <span class="font-label text-label-sm text-on-surface-variant">${esc(data.contactSection.demoNotice)}</span>
+              </div>
+              <form onsubmit="return false;" class="grid grid-cols-2 gap-4">
+                <input type="text" placeholder="Nom" class="rounded-md border border-outline px-4 py-2.5 text-body-md">
+                <input type="tel" placeholder="Téléphone" class="rounded-md border border-outline px-4 py-2.5 text-body-md">
+                <input type="email" placeholder="Email" class="rounded-md border border-outline px-4 py-2.5 text-body-md">
+                <input type="text" placeholder="Sujet" class="rounded-md border border-outline px-4 py-2.5 text-body-md">
+                <textarea rows="3" placeholder="Message" class="col-span-2 rounded-md border border-outline px-4 py-2.5 text-body-md"></textarea>
+                <div class="col-span-2 flex justify-end">
+                  <button type="submit" class="bg-primary text-on-primary px-6 py-3 rounded-md font-label text-label-lg">Envoyer mon message</button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </section>`;
+    }
+
+    function renderFooter(cfg, data) {
+      document.getElementById("slot-footer").innerHTML = `
+        <footer class="bg-primary-deep text-on-primary-deep py-10 px-6">
+          <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-4">
+            <div>
+              <p class="font-title text-title-md text-on-primary-deep">${esc(cfg.identity.name)}</p>
+              <p class="font-body text-body-sm text-primary-container mt-1">${esc(data.footer.description)}</p>
+            </div>
+            <div class="flex items-center gap-6">
+              <span class="font-body text-body-sm text-primary-container">${esc(data.footer.legal)}</span>
+              <span class="font-body text-body-sm text-primary-container">${esc(data.footer.privacy)}</span>
+              <span class="px-2.5 py-1 rounded-full bg-turquoise font-label text-label-sm text-on-secondary">${esc(cfg.announcements.footerBadge)}</span>
+            </div>
+          </div>
+        </footer>`;
+    }
+
+    function renderWhatsappFab(cfg) {
+      if (!cfg.sections.whatsappFab || !cfg.contact.whatsappNumber) { document.getElementById("slot-whatsapp").innerHTML = ""; return; }
+      const url = "https://wa.me/" + encodeURIComponent(cfg.contact.whatsappNumber) + "?text=" + encodeURIComponent(cfg.contact.whatsappMessage);
+      document.getElementById("slot-whatsapp").innerHTML = `
+        <a href="${esc(url)}" target="_blank" rel="noopener noreferrer" aria-label="Contacter ${esc(cfg.identity.name)} sur WhatsApp" class="whatsapp-fab fixed bottom-6 right-6 z-50 rounded-full bg-whatsapp text-on-primary shadow-lg hover:scale-105 transition-transform duration-state-change flex items-center justify-center">
+          <svg width="28" height="28" viewBox="0 0 32 32" fill="#FFFFFF" aria-hidden="true">
+            <path d="M16.002 3.2c-7.058 0-12.8 5.742-12.8 12.8 0 2.256.59 4.46 1.71 6.404L3.1 28.8l6.564-1.722a12.74 12.74 0 0 0 6.338 1.682h.006c7.056 0 12.796-5.742 12.796-12.8 0-3.418-1.332-6.632-3.75-9.048A12.716 12.716 0 0 0 16.002 3.2zm0 23.38h-.005a10.62 10.62 0 0 1-5.41-1.48l-.388-.23-3.896 1.022 1.04-3.798-.252-.402a10.58 10.58 0 0 1-1.625-5.652c0-5.854 4.764-10.618 10.622-10.618 2.836 0 5.502 1.106 7.506 3.112a10.55 10.55 0 0 1 3.106 7.508c0 5.856-4.764 10.618-10.618 10.618zm5.824-7.954c-.32-.16-1.888-.932-2.18-1.038-.292-.106-.504-.16-.716.16-.212.32-.822 1.038-1.008 1.252-.186.212-.372.24-.692.08-.32-.16-1.348-.498-2.568-1.586-.95-.846-1.59-1.892-1.776-2.212-.186-.32-.02-.492.14-.652.144-.144.32-.372.48-.558.16-.186.212-.32.32-.532.106-.212.054-.398-.026-.558-.08-.16-.716-1.728-.982-2.366-.258-.622-.52-.538-.716-.548-.186-.01-.398-.012-.61-.012s-.558.08-.85.398c-.292.32-1.114 1.088-1.114 2.654s1.14 3.078 1.3 3.29c.16.212 2.244 3.428 5.438 4.808.76.328 1.352.524 1.814.67.762.242 1.456.208 2.004.126.612-.092 1.888-.772 2.154-1.518.266-.746.266-1.384.186-1.518-.08-.132-.292-.212-.612-.372z"/>
+          </svg>
+        </a>`;
+    }
+
+    function selectSpecFromCard(specName) {
+      bookingState.spec = specName;
+      bookingState.step = 1;
+      renderBooking(activeConfig, activeData);
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function renderAll(cfg, data) {
+      document.getElementById("proposal-banner-text").textContent = cfg.announcements.proposalBannerText;
+      renderHeader(cfg, data);
+      renderHero(cfg);
+      renderSpecialties(cfg, data);
+      renderWhyUs(cfg, data);
+      renderTeam(cfg, data);
+      renderBooking(cfg, data);
+      renderEmergencyBanner(cfg, data);
+      renderPracticalInfo(cfg, data);
+      renderContact(cfg, data);
+      renderFooter(cfg, data);
+      renderWhatsappFab(cfg);
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function switchProspect(presetId) {
+      activeConfig = globalThis.CLINIC_PRESETS[presetId] || globalThis.CLINIC_CONFIG;
+      renderAll(activeConfig, activeData);
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      renderAll(activeConfig, activeData);
+    });
+  </script>
+
+
+</body></html>
