@@ -1,0 +1,14 @@
+# Netlify : un site par clinique (ou un seul site avec toutes les cliniques).
+#
+# Chaque site Netlify définit la variable d'environnement CLINIC :
+#   CLINIC=clinique-sante-helene
+# Le build génère alors cette clinique à la racine de dist/.
+#
+# Sans CLINIC, toutes les cliniques sont générées dans dist/ avec un portail
+# regroupant les liens (utile pour un site de démonstration unique).
+[build]
+  command = "node scripts/build-client.mjs --netlify"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"
