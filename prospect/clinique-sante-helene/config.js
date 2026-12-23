@@ -51,13 +51,13 @@ globalThis.CLINIC_CONFIG = {
    * Aucune couleur d'établissement n'est codée en dur dans les composants.
    * ------------------------------------------------------------------ */
   colors: {
-    primary: "#1677C8",
-    primaryDeep: "#123B65",
-    turquoise: "#20BFA9",
+    primary: "#0E8C7F",
+    primaryDeep: "#0B3F39",
+    turquoise: "#2FBF9F",
     surface: "#FFFFFF",
-    surfaceTint: "#F4F8FC",
-    textPrimary: "#1C2B3A",
-    textSecondary: "#526277",
+    surfaceTint: "#F0FAF7",
+    textPrimary: "#16302C",
+    textSecondary: "#4F6B66",
     whatsapp: "#25D366"
   },
 
@@ -220,8 +220,8 @@ globalThis.CLINIC_PRESETS = {
       badge: "CLINIQUE SAINTE CATHERINE · LOMÉ (EXEMPLE)",
       slogan: "L'écoute et l'expertise médicale pour toute la famille.",
       accreditation: "",
-      logoAccent: "#20BFA9",
-      logoPrimary: "#1677C8"
+      logoAccent: "#2FBF9F",
+      logoPrimary: "#0E8C7F"
     },
     colors: { ...globalThis.CLINIC_CONFIG.colors, primary: "#1677C8", primaryDeep: "#123B65", turquoise: "#0EA5E9" },
     contact: {
