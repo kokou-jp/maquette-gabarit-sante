@@ -4,11 +4,12 @@
  *   node scripts/build-client.mjs <client> [<client> ...]
  *   node scripts/build-client.mjs --all
  *   node scripts/build-client.mjs --root   (établissement par défaut, à la racine)
- *   node scripts/build-client.mjs --netlify
+ *   node scripts/build-client.mjs --cloudflare
  * Exemple : npm run build:client -- clinique-sante-helene
  *
- * --netlify lit la variable CLINIC (un site Netlify par clinique). Sans
- * CLINIC, tous les établissements sont générés dans un seul site avec portail.
+ * --cloudflare (ou --netlify) lit la variable CLINIC (un projet Cloudflare
+ * Pages par clinique). Sans CLINIC, tous les établissements sont générés
+ * dans un seul site avec portail.
  *
  * Chaque client correspond à un dossier de `prospect/` contenant config.js et
  * data.js. Le résultat est écrit dans `dist/<client>/` (ou `dist/` avec
@@ -104,16 +105,16 @@ if (!available.length) {
 }
 
 const fallback = await defaultClient();
-const netlify = flags.includes("--netlify");
+const fromEnv = flags.includes("--netlify") || flags.includes("--cloudflare");
 let targets;
 if (flags.includes("--all")) targets = available;
 else if (flags.includes("--root")) targets = [fallback || available[0]];
-else if (netlify) targets = process.env.CLINIC ? [process.env.CLINIC] : available;
+else if (fromEnv) targets = process.env.CLINIC ? [process.env.CLINIC] : available;
 else targets = names;
 
 if (!targets.length) {
   console.error("Aucun client indiqué.");
-  console.error("Usage : node scripts/build-client.mjs <client> | --all | --root | --netlify");
+  console.error("Usage : node scripts/build-client.mjs <client> | --all | --root | --netlify | --cloudflare");
   console.error(`Clients disponibles : ${available.join(", ")}`);
   process.exit(1);
 }
@@ -127,8 +128,8 @@ if (invalid.length) {
 
 try {
   for (const client of targets) {
-    /* --root ou --netlify avec un seul client : site déployé à la racine de dist/. */
-    const atRoot = flags.includes("--root") || (netlify && targets.length === 1);
+    /* --root ou build CI avec un seul client : site déployé à la racine de dist/. */
+    const atRoot = flags.includes("--root") || (fromEnv && targets.length === 1);
     process.env.CLIENT = client;
     process.env.OUT_DIR = atRoot ? "dist" : join("dist", client);
     await build({
@@ -139,7 +140,7 @@ try {
     console.log(`✓ ${client} → ${process.env.OUT_DIR}/`);
   }
 
-  if (flags.includes("--all") || (netlify && targets.length > 1)) {
+  if (flags.includes("--all") || (fromEnv && targets.length > 1)) {
     await writePortal(targets);
     console.log(`\nPortail regroupant les liens : dist/index.html`);
   }

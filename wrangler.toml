@@ -1,0 +1,16 @@
+# Cloudflare Pages : un projet par clinique (ou un seul projet global).
+#
+# Chaque projet Cloudflare Pages définit la variable d'environnement CLINIC :
+#   CLINIC=clinique-sante-helene
+# Le build génère alors cette clinique à la racine de dist/.
+#
+# Sans CLINIC, toutes les cliniques sont générées dans dist/ avec un portail
+# regroupant les liens (site de démonstration unique).
+#
+# Build command : node scripts/build-client.mjs --cloudflare
+# Build output directory : dist
+# Variable d'environnement : NODE_VERSION=22
+
+name = "gabarit-sante"
+compatibility_date = "2026-01-01"
+pages_build_output_dir = "dist"
