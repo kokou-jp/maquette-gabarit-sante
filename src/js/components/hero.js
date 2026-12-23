@@ -100,6 +100,20 @@ function renderHero(cfg) {
   heroCarouselState.index = Math.min(heroCarouselState.index || 0, Math.max(0, count - 1));
   const current = heroCarouselState.index;
 
+  /* Variante de mise en page pilotée par config.design.hero. */
+  const centered = cfg.design && cfg.design.hero === "centered";
+  const layoutClass = centered
+    ? "max-w-7xl mx-auto px-4 sm:px-6 flex flex-col items-center gap-10 lg:gap-14 text-center"
+    : "max-w-7xl mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center";
+  const textColClass = centered ? "max-w-3xl flex flex-col items-center gap-6" : "lg:col-span-6 flex flex-col gap-6";
+  const mediaColClass = centered ? "relative w-full max-w-4xl" : "lg:col-span-6 relative";
+  const actionsClass = centered
+    ? "flex flex-col sm:flex-row sm:flex-wrap items-center justify-center gap-3 sm:gap-4"
+    : "flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-3 sm:gap-4";
+  const emergencyClass = centered
+    ? "bg-surface border border-outline-variant shadow-soft rounded-3xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 w-full max-w-2xl text-left"
+    : "bg-surface border border-outline-variant shadow-soft rounded-3xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4";
+
   const slideHtml = slides.map((slide, i) => `
     <img data-hero-slide src="${esc(slide.image)}" alt="${esc(slide.alt || cfg.identity.name)}"
       onerror="this.onerror=null;this.src='assets/images/placeholders/hero-consultation.svg'"
@@ -124,8 +138,8 @@ function renderHero(cfg) {
 
   document.getElementById("slot-hero").innerHTML = `
     <section id="sec-accueil" class="relative overflow-hidden bg-gradient-to-b from-surface via-surface to-surface-tint py-section-sm md:py-section-lg">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-        <div class="lg:col-span-6 flex flex-col gap-6">
+      <div class="${layoutClass}">
+        <div class="${textColClass}">
           <div>
             <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-primary-container/70 text-on-primary-container border border-primary-container shadow-soft">
               <span class="w-2 h-2 rounded-full bg-turquoise" aria-hidden="true"></span>
@@ -133,8 +147,8 @@ function renderHero(cfg) {
             </span>
           </div>
           <h1 data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg text-primary-deep text-balance">${esc(cfg.hero.title)}</h1>
-          <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface-variant max-w-prose text-pretty">${esc(cfg.hero.description)}</p>
-          <div class="flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-3 sm:gap-4">
+          <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface-variant max-w-prose text-pretty ${centered ? "mx-auto" : ""}">${esc(cfg.hero.description)}</p>
+          <div class="${actionsClass}">
             <a href="#sec-rendez-vous" class="inline-flex items-center justify-center gap-2 bg-primary text-on-primary px-4 sm:px-6 py-3.5 rounded-full shadow-soft hover:bg-primary-deep hover:shadow-card transition-all">
               <span data-design-text-token="label-lg" class="font-label text-label-lg">${esc(cfg.hero.ctaPrimary)}</span>
               <i data-lucide="arrow-right" class="w-4 h-4" aria-hidden="true"></i>
@@ -143,7 +157,7 @@ function renderHero(cfg) {
               <span data-design-text-token="label-lg" class="font-label text-label-lg">${esc(cfg.hero.ctaSecondary)}</span>
             </a>
           </div>
-          <div class="bg-surface border border-outline-variant shadow-soft rounded-3xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="${emergencyClass}">
             <div class="flex items-start gap-3.5">
               <div class="w-11 h-11 rounded-lg bg-primary-deep text-on-primary-deep flex items-center justify-center shrink-0">
                 <i data-lucide="ambulance" class="w-5 h-5 text-turquoise" aria-hidden="true"></i>
@@ -159,7 +173,7 @@ function renderHero(cfg) {
             </a>
           </div>
         </div>
-        <div class="lg:col-span-6 relative">
+        <div class="${mediaColClass}">
           <div id="hero-carousel" role="region" class="relative rounded-[32px] overflow-hidden shadow-card border border-outline-variant bg-surface-tint" aria-roledescription="carrousel" aria-label="Visuels de l'établissement">
             <div class="h-[260px] sm:h-[360px] lg:h-[460px]" aria-hidden="true"></div>
             ${slideHtml}

@@ -22,6 +22,53 @@
   const textSecondary = color(c.textSecondary, "#526277");
   const whatsapp = color(c.whatsapp, "#25D366");
 
+  /* ------------------------------------------------------------------
+     Profil visuel par établissement (config.js > design).
+     Un même gabarit, des tokens différents : rayon, densité, ombre, police.
+     ------------------------------------------------------------------ */
+  const d = (globalThis.CLINIC_CONFIG && globalThis.CLINIC_CONFIG.design) || {};
+
+  const radiusPresets = {
+    sharp: { sm: "4px", DEFAULT: "6px", md: "6px", lg: "8px", xl: "10px", "2xl": "12px", "3xl": "14px", full: "9999px" },
+    soft: { sm: "10px", DEFAULT: "14px", md: "14px", lg: "18px", xl: "24px", "2xl": "28px", "3xl": "32px", full: "9999px" },
+    round: { sm: "12px", DEFAULT: "18px", md: "18px", lg: "24px", xl: "32px", "2xl": "40px", "3xl": "48px", full: "9999px" }
+  };
+  const borderRadius = radiusPresets[d.radius] || radiusPresets.soft;
+
+  const densityPresets = {
+    compact: { "section-sm": "40px", "section-lg": "64px" },
+    confort: { "section-sm": "56px", "section-lg": "96px" },
+    ample: { "section-sm": "72px", "section-lg": "120px" }
+  };
+  const sectionSpacing = densityPresets[d.density] || densityPresets.confort;
+
+  const shadowPresets = {
+    flat: {
+      soft: "none",
+      card: "0 1px 2px rgba(16, 42, 67, 0.05)",
+      lift: "0 2px 6px rgba(16, 42, 67, 0.08)"
+    },
+    soft: {
+      soft: "0 1px 2px rgba(16, 42, 67, 0.04), 0 8px 24px rgba(16, 42, 67, 0.06)",
+      card: "0 2px 4px rgba(16, 42, 67, 0.04), 0 16px 40px rgba(16, 42, 67, 0.08)",
+      lift: "0 4px 8px rgba(16, 42, 67, 0.06), 0 24px 56px rgba(16, 42, 67, 0.12)"
+    },
+    elevated: {
+      soft: "0 4px 12px rgba(16, 42, 67, 0.08)",
+      card: "0 12px 32px rgba(16, 42, 67, 0.14)",
+      lift: "0 24px 64px rgba(16, 42, 67, 0.2)"
+    }
+  };
+  const boxShadow = shadowPresets[d.shadow] || shadowPresets.soft;
+
+  const fontPresets = {
+    medical: { display: '"Manrope"', headline: '"Manrope"', title: '"Manrope"', body: '"Inter"', label: '"Inter"' },
+    editorial: { display: '"Fraunces"', headline: '"Fraunces"', title: '"Fraunces"', body: '"Inter"', label: '"Inter"' },
+    warm: { display: '"DM Sans"', headline: '"DM Sans"', title: '"DM Sans"', body: '"DM Sans"', label: '"DM Sans"' }
+  };
+  const f = fontPresets[d.font] || fontPresets.medical;
+  const stack = name => [name, ...(name === '"Fraunces"' ? ["Georgia", "serif"] : ["sans-serif"])];
+
   globalThis.tailwind = globalThis.tailwind || {};
   globalThis.tailwind.config = {
     darkMode: "class",
@@ -62,37 +109,23 @@
           "error-container": "#FFEDEA",
           "on-error-container": "#410002"
         },
-        borderRadius: {
-          sm: "10px",
-          DEFAULT: "14px",
-          md: "14px",
-          lg: "18px",
-          xl: "24px",
-          "2xl": "28px",
-          "3xl": "32px",
-          full: "9999px"
-        },
-        boxShadow: {
-          soft: "0 1px 2px rgba(16, 42, 67, 0.04), 0 8px 24px rgba(16, 42, 67, 0.06)",
-          card: "0 2px 4px rgba(16, 42, 67, 0.04), 0 16px 40px rgba(16, 42, 67, 0.08)",
-          lift: "0 4px 8px rgba(16, 42, 67, 0.06), 0 24px 56px rgba(16, 42, 67, 0.12)"
-        },
+        borderRadius,
+        boxShadow,
         spacing: {
           "gutter-xs": "4px",
           "gutter-sm": "8px",
           "gutter-md": "16px",
           "gutter-lg": "24px",
           "gutter-xl": "32px",
-          "section-sm": "56px",
-          "section-lg": "96px",
+          ...sectionSpacing,
           "page-margin": "24px"
         },
         fontFamily: {
-          display: ['"Manrope"', "sans-serif"],
-          headline: ['"Manrope"', "sans-serif"],
-          title: ['"Manrope"', "sans-serif"],
-          body: ['"Inter"', "sans-serif"],
-          label: ['"Inter"', "sans-serif"]
+          display: stack(f.display),
+          headline: stack(f.headline),
+          title: stack(f.title),
+          body: stack(f.body),
+          label: stack(f.label)
         },
         fontSize: {
           "display-lg": ["56px", { lineHeight: "62px", letterSpacing: "-1px", fontWeight: "700" }],

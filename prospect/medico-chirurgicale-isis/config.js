@@ -61,6 +61,18 @@ globalThis.CLINIC_CONFIG = {
     whatsapp: "#25D366"
   },
 
+  /* Profil visuel : mêmes composants, apparence adaptée par établissement.
+     radius : sharp | soft | round · density : compact | confort | ample
+     shadow : flat | soft | elevated · font : medical | editorial | warm
+     hero : split | centered */
+  design: {
+    radius: "soft",
+    density: "confort",
+    shadow: "soft",
+    font: "medical",
+    hero: "split"
+  },
+
   /* ------------------------------------------------------------------
    * 3. CONTACT
    * Téléphones, urgences, WhatsApp, e-mail, adresse et Google Maps.
