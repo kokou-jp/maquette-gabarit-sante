@@ -40,10 +40,10 @@ function renderFooter(cfg, data) {
 
           <div class="lg:col-span-3 flex flex-col gap-2">
             <p class="font-label text-label-md text-on-primary-deep mb-1">Contact</p>
-            <p class="font-body text-body-sm text-primary-container">${esc(cfg.contact.address)}</p>
-            <p class="font-body text-body-sm text-primary-container tabular-nums">${cfg.contact.phones.map(esc).join(" · ")}</p>
-            <a href="mailto:${esc(cfg.contact.email)}" class="font-body text-body-sm text-primary-container hover:text-turquoise">${esc(cfg.contact.email)}</a>
-            <a href="${esc(whatsappUrl(cfg))}" target="_blank" rel="noopener noreferrer" class="font-body text-body-sm text-primary-container hover:text-turquoise">WhatsApp</a>
+            ${renderIf(cfg.contact.address, `<p class="font-body text-body-sm text-primary-container">${esc(cfg.contact.address)}</p>`)}
+            ${renderIf(cfg.contact.phones, `<p class="font-body text-body-sm text-primary-container tabular-nums">${cfg.contact.phones.map(esc).join(" · ")}</p>`)}
+            ${renderIf(cfg.contact.email, `<a href="mailto:${esc(cfg.contact.email)}" class="font-body text-body-sm text-primary-container hover:text-turquoise">${esc(cfg.contact.email)}</a>`)}
+            ${renderIf(cfg.contact.whatsappNumber, `<a href="${esc(whatsappUrl(cfg))}" target="_blank" rel="noopener noreferrer" class="font-body text-body-sm text-primary-container hover:text-turquoise">WhatsApp</a>`)}
           </div>
 
           <div class="lg:col-span-3 flex flex-col gap-2">

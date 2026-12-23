@@ -8,7 +8,6 @@
 function renderContact(cfg, data) {
   if (!cfg.sections.contact) { document.getElementById("slot-contact").innerHTML = ""; return; }
 
-  const whatsapp = whatsappUrl(cfg);
   const phone = cfg.contact.phones[0];
 
   document.getElementById("slot-contact").innerHTML = `
@@ -23,25 +22,22 @@ function renderContact(cfg, data) {
               <i data-lucide="map-pin" class="w-4 h-4 text-primary shrink-0 mt-0.5" aria-hidden="true"></i>
               <span><strong>Adresse :</strong> ${esc(cfg.contact.address)}</span>
             </p>
-            <p class="font-body text-body-sm text-on-surface flex items-start gap-2 tabular-nums">
+            ${renderIf(phone, `<p class="font-body text-body-sm text-on-surface flex items-start gap-2 tabular-nums">
               <i data-lucide="phone" class="w-4 h-4 text-primary shrink-0 mt-0.5" aria-hidden="true"></i>
               <span><strong>Tél :</strong> ${esc(phone)}</span>
-            </p>
-            <p class="font-body text-body-sm text-on-surface flex items-start gap-2">
+            </p>`)}
+            ${renderIf(cfg.contact.email, `<p class="font-body text-body-sm text-on-surface flex items-start gap-2">
               <i data-lucide="mail" class="w-4 h-4 text-primary shrink-0 mt-0.5" aria-hidden="true"></i>
               <span><strong>Email :</strong> <a class="underline decoration-outline hover:text-primary" href="mailto:${esc(cfg.contact.email)}">${esc(cfg.contact.email)}</a></span>
-            </p>
+            </p>`)}
           </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <a href="${esc(phoneHref(phone))}" class="inline-flex items-center justify-center gap-2 bg-primary text-on-primary px-4 py-2.5 rounded-md font-label text-label-md hover:bg-primary-deep">
+            ${renderIf(phone, `<a href="${esc(phoneHref(phone))}" class="inline-flex items-center justify-center gap-2 bg-primary text-on-primary px-4 py-2.5 rounded-md font-label text-label-md hover:bg-primary-deep">
               <i data-lucide="phone-call" class="w-4 h-4" aria-hidden="true"></i>
               <span>Appeler</span>
-            </a>
-            <a href="${esc(whatsapp)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 bg-surface text-primary-deep border border-outline px-4 py-2.5 rounded-md font-label text-label-md hover:bg-primary-container">
-              <i data-lucide="message-circle" class="w-4 h-4" aria-hidden="true"></i>
-              <span>WhatsApp</span>
-            </a>
+            </a>`)}
+            ${whatsappButtonHtml(cfg, { label: "WhatsApp", className: "inline-flex items-center justify-center gap-2 bg-surface text-primary-deep border border-outline px-4 py-2.5 rounded-md font-label text-label-md hover:bg-primary-container" })}
           </div>
         </div>
 

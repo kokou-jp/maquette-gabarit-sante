@@ -17,7 +17,7 @@
  */
 globalThis.CLINIC_CONFIG = {
   /* Identifiant technique de l'établissement (utilisé par les presets). */
-  id: "sainte-helene",
+  id: "clinique-bonne-esperance",
 
   /* ------------------------------------------------------------------
    * 1. IDENTITÉ
@@ -28,21 +28,24 @@ globalThis.CLINIC_CONFIG = {
    * - favicon : icône de l'onglet du navigateur (PNG/SVG/ICO).
    * ------------------------------------------------------------------ */
   identity: {
-    name: "Clinique Sainte-Hélène",
+    name: "Clinique Bonne Espérance",
     // shortName: "Ste-Hélène",
     // since: "Lomé · Depuis 1984", // VÉRIFIÉ : ouverture en février 1984
-    badge: "CLINIQUE SAINTE-HÉLÈNE · LOMÉ",
+    badge: "CLINIQUE BONNE ESPERANCE · LOMÉ",
     slogan: "Votre santé et celle de votre famille méritent les meilleurs soins.",
     /* VÉRIFIÉ (site officiel) : agrément du ministère de la Santé. */
     accreditation: "Agréée N° 376/2022/MSHPAUS/CAB/SG/DGAS/DESR/DSREP",
     logo: {
-      image: "assets/images/brand/logo_v3_2.png", // remplacer par le logo de l'établissement
-      alt: "Clinique Sainte-Hélène",
+      image: "assets/images/brand/logo-esperance.svg", // remplacer par le logo de l'établissement
+      alt: "Clinique Bonne Espérance — Logo officiel",
       showText: true
+
     },
-    favicon: "assets/icons/favicon-default.svg", // remplacer par le favicon de l'établissement
+    favicon: "assets/icons/favicon-esperance.png", // remplacer par le favicon de l'établissement
     logoAccent: "#20BFA9",
-    logoPrimary: "#1677C8"
+    logoPrimary: "#1677C8",
+    logoSize: "2.5rem" // taille du logo dans l'en-tête (taille par défaut : 2.5rem)
+
   },
 
   /* ------------------------------------------------------------------
@@ -67,14 +70,14 @@ globalThis.CLINIC_CONFIG = {
    * Coordonnées VÉRIFIÉES sur le site officiel (voir docs/donnees-et-sources.md).
    * ------------------------------------------------------------------ */
   contact: {
-    phones: ["+228 22 21 65 39", "+228 92 18 57 04"],
-    emergencyPhone: "+228 22 21 65 39",
-    whatsappNumber: "22890085449",
-    whatsappMessage: "Bonjour, je souhaite obtenir des informations sur la Clinique Sainte-Hélène.",
-    email: "contact@cliniquesaintehelene.com",
-    address: "03, Rue Sédomé, Quartier Tokoin Doulassamé — Lomé, Togo",
-    mapsUrl: "https://www.google.com/maps/place/CLINIQUE+SAINTE+HELENE/@6.1376564,1.2270392,15z",
-    mapsEmbedUrl: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3966.948384433447!2d1.2244611749897638!3d6.137637193849335!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x1023e1ec2b9a2f59%3A0x78ddd0008429ba93!2sCLINIQUE%20SAINTE%20HELENE!5e0!3m2!1sfr!2stg!4v1797587738950!5m2!1sfr!2stg"
+    phones: ["+228 22 50 70 93"],
+    emergencyPhone: "+228 22 50 70 93",
+    whatsappNumber: "",
+    whatsappMessage: "Bonjour, je souhaite obtenir des informations sur la Clinique Bonne Espérance.",
+    email: "contact@cliniquebonnesperance.com",
+    address: "Agoè-Nyivé à côté de AGROVET Sarl, Lomé, Togo",
+    mapsUrl: "https://www.google.com/maps/search/?api=1&query=6.2228857,1.2165184",
+    mapsEmbedUrl: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3966.309298968685!2d1.2165183999999998!3d6.222885699999999!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x1023e3d6dc6396b5%3A0x1793d5b0af9ed818!2sClinique%20Bonne%20Esp%C3%A9rance!5e0!3m2!1sfr!2stg!4v1797987030518!5m2!1sfr!2stg"
   },
 
   /* ------------------------------------------------------------------

@@ -18,7 +18,7 @@ function renderHeader(cfg, data) {
       <circle cx="18.5" cy="5.5" r="2.5" fill="${esc(cfg.identity.logoAccent)}"/>
     </svg>`;
   const logoHtml = logo.image
-    ? `<img src="${esc(logo.image)}" alt="${esc(logo.alt || cfg.identity.name)}" class="h-10 w-auto max-w-[120px] sm:max-w-[180px] object-contain" onerror="this.onerror=null;this.src='assets/images/brand/logo-default.svg'">`
+    ? `<img src="${esc(logo.image)}" alt="${esc(logo.alt || cfg.identity.name)}" class="h-16 w-auto max-w-[140px] sm:max-w-[200px] object-contain" onerror="this.onerror=null;this.src='assets/images/brand/logo-default.svg'">`
     : logoSvg;
   const logoWrapperClass = logo.image
     ? "flex items-center justify-center shrink-0"
@@ -35,7 +35,7 @@ function renderHeader(cfg, data) {
             </div>
             <div class="${identityTextClass}">
               <!--  <span data-design-text-token="title-md" class="font-title text-title-md text-primary-deep leading-tight truncate">${esc(cfg.identity.name)}</span> -->
-              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant truncate">${esc(cfg.identity.since)}</span>
+              ${renderIf(cfg.identity.since, `<span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant truncate">${esc(cfg.identity.since)}</span>`)}
             </div>
           </a>
           <nav aria-label="Navigation principale" class="hidden lg:flex items-center gap-6">${navHtml}</nav>

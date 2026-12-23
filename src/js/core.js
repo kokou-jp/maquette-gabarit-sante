@@ -29,6 +29,17 @@ function phoneHref(phone) {
   return "tel:" + String(phone || "").replace(/[^\d+]/g, "");
 }
 
+/**
+ * renderIf(value, html) — renvoie `html` uniquement si `value` est renseignée.
+ * Masque donc automatiquement les champs vides ("" , null, undefined ou
+ * tableau vide) au lieu de les afficher sur la page.
+ */
+function renderIf(value, html) {
+  const isEmpty = value === undefined || value === null || value === "" ||
+    (Array.isArray(value) && value.length === 0);
+  return isEmpty ? "" : html;
+}
+
 /** Construit l'URL WhatsApp à partir de config.contact. */
 function whatsappUrl(cfg) {
   return "https://wa.me/" + encodeURIComponent(cfg.contact.whatsappNumber) +

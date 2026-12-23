@@ -89,9 +89,9 @@ nav[aria-label="Navigation mobile"] { -ms-overflow-style: none; scrollbar-width:
 /* Compense l'en-tête fixé lors des ancres, sur toutes les tailles d'écran. */
 section[id^="sec-"] { scroll-margin-top: calc(var(--clinic-header-offset) + 16px); }
 
-/* Bouton flottant WhatsApp. */
-.whatsapp-fab { width: 54px; height: 54px; }
-@media (min-width: 768px) { .whatsapp-fab { width: 58px; height: 58px; } }
+/* Bouton flottant de contact (WhatsApp ou téléphone). */
+.contact-fab { width: 54px; height: 54px; }
+@media (min-width: 768px) { .contact-fab { width: 58px; height: 58px; } }
 
 /* ------------------------------------------------------------------
    Carrousel du héro
@@ -147,7 +147,7 @@ section[id^="sec-"] { scroll-margin-top: calc(var(--clinic-header-offset) + 16px
 
 /* Impression : masque les éléments de navigation et d'action. */
 @media print {
-  header, .whatsapp-fab, .skip-link, #slot-booking { display: none !important; }
+  header, .contact-fab, .skip-link, #slot-booking { display: none !important; }
   body { background: #fff; }
   [data-reveal] { opacity: 1 !important; transform: none !important; }
 }
