@@ -9,7 +9,7 @@
  */
 function renderWhatsappFab(cfg) {
   const slot = document.getElementById("slot-whatsapp");
-  const fabClass = "fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-50 rounded-full shadow-lg hover:scale-105 transition-transform duration-state-change flex items-center justify-center";
+  const fabClass = "fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-50 rounded-full shadow-card hover:scale-105 transition-transform duration-state-change flex items-center justify-center";
 
   if (!cfg.sections.whatsappFab) {
     slot.innerHTML = "";

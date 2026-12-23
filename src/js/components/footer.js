@@ -24,7 +24,7 @@ function renderFooter(cfg, data) {
     : "";
 
   document.getElementById("slot-footer").innerHTML = `
-    <footer data-reveal class="bg-primary-deep text-on-primary-deep pt-10 sm:pt-14 pb-6 px-4 sm:px-6">
+    <footer data-reveal class="bg-gradient-to-b from-primary-deep to-[#0A2946] text-on-primary-deep pt-12 sm:pt-16 pb-8 px-4 sm:px-6">
       <div class="max-w-7xl mx-auto">
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-8 lg:gap-10 pb-8 border-b border-surface/15">
           <div class="lg:col-span-4 flex flex-col gap-3">

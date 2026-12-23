@@ -6,7 +6,7 @@
  */
 function renderHeader(cfg, data) {
   const navHtml = data.navigation.map(item =>
-    `<a href="#sec-${esc(item.id)}" class="shrink-0 font-label text-label-md text-on-surface hover:text-primary transition-colors duration-state-change">${esc(item.label)}</a>`
+    `<a href="#sec-${esc(item.id)}" class="shrink-0 font-label text-label-md text-on-surface-variant hover:text-primary transition-colors duration-state-change">${esc(item.label)}</a>`
   ).join("");
 
   /* Logo : image importée si configurée, sinon croix SVG générique. */
@@ -22,11 +22,11 @@ function renderHeader(cfg, data) {
     : logoSvg;
   const logoWrapperClass = logo.image
     ? "flex items-center justify-center shrink-0"
-    : "w-10 h-10 rounded-md bg-primary-container flex items-center justify-center shrink-0";
+    : "w-11 h-11 rounded-xl bg-primary-container flex items-center justify-center shrink-0";
   const identityTextClass = logo.showText === false ? "hidden" : "flex flex-col min-w-0";
 
   document.getElementById("slot-header").innerHTML = `
-    <header class="fixed top-0 inset-x-0 z-40 bg-surface border-b border-outline-variant">
+    <header class="fixed top-0 inset-x-0 z-40 bg-surface/85 backdrop-blur-xl border-b border-outline-variant/70">
       <div class="max-w-7xl mx-auto px-4 sm:px-6">
         <div class="h-16 sm:h-20 flex items-center justify-between gap-3 sm:gap-6">
           <a href="#sec-accueil" class="flex items-center gap-3 min-w-0 shrink">
@@ -38,14 +38,14 @@ function renderHeader(cfg, data) {
               ${renderIf(cfg.identity.since, `<span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant truncate">${esc(cfg.identity.since)}</span>`)}
             </div>
           </a>
-          <nav aria-label="Navigation principale" class="hidden lg:flex items-center gap-6">${navHtml}</nav>
-          <a href="#sec-rendez-vous" aria-label="${esc(cfg.hero.ctaPrimary)}" class="inline-flex items-center gap-2 bg-primary text-on-primary px-4 sm:px-5 py-2.5 rounded-md shadow-sm hover:bg-primary-deep transition-colors duration-state-change shrink-0">
+          <nav aria-label="Navigation principale" class="hidden lg:flex items-center gap-7">${navHtml}</nav>
+          <a href="#sec-rendez-vous" aria-label="${esc(cfg.hero.ctaPrimary)}" class="inline-flex items-center gap-2 bg-primary text-on-primary px-4 sm:px-5 py-2.5 rounded-full shadow-soft hover:bg-primary-deep hover:shadow-card transition-all duration-state-change shrink-0">
             <i data-lucide="calendar-check" class="w-4 h-4" aria-hidden="true"></i>
             <span data-design-text-token="label-lg" class="hidden sm:inline font-label text-label-lg">${esc(cfg.hero.ctaPrimary)}</span>
           </a>
         </div>
         <!-- Navigation mobile : bandeau horizontal défilable (aucun menu caché). -->
-        <nav aria-label="Navigation mobile" class="lg:hidden flex items-center gap-5 h-11 overflow-x-auto whitespace-nowrap border-t border-outline-variant">${navHtml}</nav>
+        <nav aria-label="Navigation mobile" class="lg:hidden flex items-center gap-5 h-12 overflow-x-auto whitespace-nowrap border-t border-outline-variant/70">${navHtml}</nav>
       </div>
     </header>`;
 }

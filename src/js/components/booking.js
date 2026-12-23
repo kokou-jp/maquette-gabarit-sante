@@ -34,7 +34,7 @@ function renderBooking(cfg, data) {
     const textClass = active ? "text-primary-deep" : done ? "text-on-surface" : "text-on-surface-variant";
     return `
       <li class="flex items-center gap-2">
-        <span class="w-8 h-8 rounded-full flex items-center justify-center font-label text-label-md shrink-0 ${circleClass}">
+        <span class="w-9 h-9 rounded-full flex items-center justify-center font-label text-label-md shrink-0 ${circleClass}">
           ${done ? `<i data-lucide="check" class="w-4 h-4" aria-hidden="true"></i>` : n}
         </span>
         <span class="font-label text-label-md ${textClass} ${active ? "" : "hidden sm:inline"}">${esc(label)}</span>
@@ -45,23 +45,23 @@ function renderBooking(cfg, data) {
   /* Étape 1 : spécialité. */
   const specBtns = (data.specialties || []).map(s => {
     const active = bookingState.spec === s.name;
-    return `<button type="button" data-spec="${esc(s.name)}" onclick="bookingState.spec=this.dataset.spec; bookingState.error=''; renderBooking(activeConfig, activeData); if(window.lucide) lucide.createIcons();" class="text-left p-4 rounded-xl border ${active ? "bg-primary-container border-2 border-primary text-primary-deep" : "bg-surface border-outline text-on-surface"} font-label text-label-lg">${esc(s.name)}</button>`;
+    return `<button type="button" data-spec="${esc(s.name)}" onclick="bookingState.spec=this.dataset.spec; bookingState.error=''; renderBooking(activeConfig, activeData); if(window.lucide) lucide.createIcons();" class="text-left p-4 rounded-2xl border ${active ? "bg-primary-container border-2 border-primary text-primary-deep" : "bg-surface border-outline text-on-surface hover:border-primary/40"} font-label text-label-lg transition-colors">${esc(s.name)}</button>`;
   }).join("");
 
   /* Étape 2 : date et créneau. */
   const dateBtns = dates.map(d => {
     const active = bookingState.date === d;
-    return `<button type="button" data-value="${esc(d)}" onclick="bookingState.date=this.dataset.value; bookingState.error=''; renderBooking(activeConfig, activeData); if(window.lucide) lucide.createIcons();" class="px-3 py-2 rounded-md border font-label text-label-sm ${active ? "bg-primary text-on-primary border-primary" : "bg-surface text-on-surface border-outline"}">${esc(d)}</button>`;
+    return `<button type="button" data-value="${esc(d)}" onclick="bookingState.date=this.dataset.value; bookingState.error=''; renderBooking(activeConfig, activeData); if(window.lucide) lucide.createIcons();" class="px-4 py-2 rounded-full border font-label text-label-sm transition-colors ${active ? "bg-primary text-on-primary border-primary" : "bg-surface text-on-surface border-outline hover:border-primary/40"}">${esc(d)}</button>`;
   }).join("");
 
   const slotBtns = slots.map(t => {
     const active = bookingState.slot === t;
-    return `<button type="button" data-value="${esc(t)}" onclick="bookingState.slot=this.dataset.value; bookingState.error=''; renderBooking(activeConfig, activeData); if(window.lucide) lucide.createIcons();" class="py-2 rounded-md border font-label text-label-md tabular-nums ${active ? "bg-primary text-on-primary border-primary" : "bg-surface text-on-surface border-outline"}">${esc(t)}</button>`;
+    return `<button type="button" data-value="${esc(t)}" onclick="bookingState.slot=this.dataset.value; bookingState.error=''; renderBooking(activeConfig, activeData); if(window.lucide) lucide.createIcons();" class="py-2 rounded-full border font-label text-label-md tabular-nums transition-colors ${active ? "bg-primary text-on-primary border-primary" : "bg-surface text-on-surface border-outline hover:border-primary/40"}">${esc(t)}</button>`;
   }).join("");
 
   /* Étape 3 : récapitulatif et coordonnées (simulation). */
   const recap = `
-    <dl class="grid grid-cols-1 sm:grid-cols-3 gap-3 bg-surface-tint border border-outline-variant rounded-xl p-4">
+    <dl class="grid grid-cols-1 sm:grid-cols-3 gap-3 bg-surface-tint border border-outline-variant rounded-2xl p-4">
       <div><dt class="font-label text-label-sm text-on-surface-variant">Spécialité</dt><dd class="font-title text-title-md text-primary-deep">${esc(bookingState.spec)}</dd></div>
       <div><dt class="font-label text-label-sm text-on-surface-variant">Date</dt><dd class="font-title text-title-md text-primary-deep">${esc(bookingState.date)}</dd></div>
       <div><dt class="font-label text-label-sm text-on-surface-variant">Créneau</dt><dd class="font-title text-title-md text-primary-deep">${esc(bookingState.slot)}</dd></div>
@@ -91,15 +91,15 @@ function renderBooking(cfg, data) {
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <label class="flex flex-col gap-1">
             <span class="font-label text-label-sm text-on-surface-variant">Nom &amp; Prénom *</span>
-            <input type="text" value="${esc(bookingState.name)}" oninput="bookingState.name=this.value" autocomplete="name" class="rounded-md border border-outline px-4 py-2.5 text-body-md">
+            <input type="text" value="${esc(bookingState.name)}" oninput="bookingState.name=this.value" autocomplete="name" class="rounded-xl border border-outline px-4 py-2.5 text-body-md">
           </label>
           <label class="flex flex-col gap-1">
             <span class="font-label text-label-sm text-on-surface-variant">Téléphone *</span>
-            <input type="tel" value="${esc(bookingState.phone)}" oninput="bookingState.phone=this.value" autocomplete="tel" class="rounded-md border border-outline px-4 py-2.5 text-body-md">
+            <input type="tel" value="${esc(bookingState.phone)}" oninput="bookingState.phone=this.value" autocomplete="tel" class="rounded-xl border border-outline px-4 py-2.5 text-body-md">
           </label>
           <label class="flex flex-col gap-1 sm:col-span-2">
             <span class="font-label text-label-sm text-on-surface-variant">E-mail (facultatif)</span>
-            <input type="email" value="${esc(bookingState.email)}" oninput="bookingState.email=this.value" autocomplete="email" class="rounded-md border border-outline px-4 py-2.5 text-body-md">
+            <input type="email" value="${esc(bookingState.email)}" oninput="bookingState.email=this.value" autocomplete="email" class="rounded-xl border border-outline px-4 py-2.5 text-body-md">
           </label>
         </div>
       </div>`,
@@ -111,7 +111,7 @@ function renderBooking(cfg, data) {
         <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-primary-deep">${esc(b.confirmationTitle)}</h3>
         <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">${esc(cfg.identity.name)} · ${esc(bookingState.spec)} · ${esc(bookingState.date)} à ${esc(bookingState.slot)} (EXEMPLE)</p>
         <p class="font-body text-body-sm text-on-surface-variant">${esc(b.confirmationNotice)}</p>
-        <button type="button" onclick="bookingReset()" class="inline-flex items-center justify-center min-h-[44px] bg-primary text-on-primary px-6 py-2.5 rounded-md font-label text-label-md hover:bg-primary-deep">${esc(b.restartLabel)}</button>
+        <button type="button" onclick="bookingReset()" class="inline-flex items-center justify-center min-h-[44px] bg-primary text-on-primary px-6 py-2.5 rounded-full font-label text-label-md hover:bg-primary-deep transition-colors">${esc(b.restartLabel)}</button>
       </div>`
   }[bookingState.step];
 
@@ -120,8 +120,8 @@ function renderBooking(cfg, data) {
     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-4 border-t border-outline-variant">
       <span class="font-body text-body-sm text-on-surface-variant">${esc(b.demoNotice)}</span>
       <div class="flex flex-col-reverse sm:flex-row sm:items-center gap-2 w-full sm:w-auto">
-        ${bookingState.step > 1 ? `<button type="button" onclick="bookingGo(${bookingState.step - 1})" class="inline-flex items-center justify-center w-full sm:w-auto min-h-[48px] bg-surface text-primary border border-outline px-5 py-3 rounded-md font-label text-label-md hover:bg-primary-container">Précédent</button>` : ""}
-        <button type="button" onclick="bookingNext()" class="inline-flex items-center justify-center w-full sm:w-auto min-h-[48px] whitespace-nowrap bg-primary text-on-primary px-5 sm:px-6 py-3 rounded-md font-label text-label-lg hover:bg-primary-deep">
+        ${bookingState.step > 1 ? `<button type="button" onclick="bookingGo(${bookingState.step - 1})" class="inline-flex items-center justify-center w-full sm:w-auto min-h-[48px] bg-surface text-primary border border-outline px-5 py-3 rounded-full font-label text-label-md hover:bg-primary-container transition-colors">Précédent</button>` : ""}
+        <button type="button" onclick="bookingNext()" class="inline-flex items-center justify-center w-full sm:w-auto min-h-[48px] whitespace-nowrap bg-primary text-on-primary px-5 sm:px-6 py-3 rounded-full font-label text-label-lg hover:bg-primary-deep transition-colors">
           ${bookingState.step === 3 ? "Confirmer ma demande" : "Continuer"}
         </button>
       </div>
@@ -135,7 +135,7 @@ function renderBooking(cfg, data) {
           <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-primary-deep">${esc(b.title)}</h2>
           <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface-variant">${esc(b.description)}</p>
         </div>
-        <div class="bg-surface border border-outline-variant rounded-2xl shadow-md p-5 sm:p-8 flex flex-col gap-5">
+        <div class="bg-surface border border-outline-variant rounded-3xl shadow-card p-5 sm:p-8 flex flex-col gap-5">
           <ol class="flex items-center justify-start sm:justify-center gap-0 flex-wrap" aria-label="Étapes du rendez-vous">${stepper}</ol>
           ${bookingState.error ? `<p role="alert" class="bg-error-container text-on-error-container rounded-md px-4 py-3 font-body text-body-sm">${esc(bookingState.error)}</p>` : ""}
           ${stepContent}

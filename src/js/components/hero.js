@@ -123,11 +123,11 @@ function renderHero(cfg) {
     </div>` : "";
 
   document.getElementById("slot-hero").innerHTML = `
-    <section id="sec-accueil" class="bg-surface py-section-sm md:py-section-lg">
+    <section id="sec-accueil" class="relative overflow-hidden bg-gradient-to-b from-surface via-surface to-surface-tint py-section-sm md:py-section-lg">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
         <div class="lg:col-span-6 flex flex-col gap-6">
           <div>
-            <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-primary-container text-on-primary-container border border-outline">
+            <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-primary-container/70 text-on-primary-container border border-primary-container shadow-soft">
               <span class="w-2 h-2 rounded-full bg-turquoise" aria-hidden="true"></span>
               <span data-design-text-token="label-sm" class="font-label text-label-sm">${esc(cfg.identity.badge)}</span>
             </span>
@@ -135,15 +135,15 @@ function renderHero(cfg) {
           <h1 data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg text-primary-deep text-balance">${esc(cfg.hero.title)}</h1>
           <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface-variant max-w-prose text-pretty">${esc(cfg.hero.description)}</p>
           <div class="flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-3 sm:gap-4">
-            <a href="#sec-rendez-vous" class="inline-flex items-center justify-center gap-2 bg-primary text-on-primary px-4 sm:px-6 py-3.5 rounded-md shadow-sm hover:bg-primary-deep">
+            <a href="#sec-rendez-vous" class="inline-flex items-center justify-center gap-2 bg-primary text-on-primary px-4 sm:px-6 py-3.5 rounded-full shadow-soft hover:bg-primary-deep hover:shadow-card transition-all">
               <span data-design-text-token="label-lg" class="font-label text-label-lg">${esc(cfg.hero.ctaPrimary)}</span>
               <i data-lucide="arrow-right" class="w-4 h-4" aria-hidden="true"></i>
             </a>
-            <a href="#sec-specialites" class="inline-flex items-center justify-center gap-2 bg-surface text-primary border border-outline px-4 sm:px-6 py-3.5 rounded-md hover:bg-primary-container">
+            <a href="#sec-specialites" class="inline-flex items-center justify-center gap-2 bg-surface text-primary border border-outline px-4 sm:px-6 py-3.5 rounded-full shadow-soft hover:bg-primary-container hover:border-primary/30 transition-colors">
               <span data-design-text-token="label-lg" class="font-label text-label-lg">${esc(cfg.hero.ctaSecondary)}</span>
             </a>
           </div>
-          <div class="bg-surface-tint border border-outline rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="bg-surface border border-outline-variant shadow-soft rounded-3xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div class="flex items-start gap-3.5">
               <div class="w-11 h-11 rounded-lg bg-primary-deep text-on-primary-deep flex items-center justify-center shrink-0">
                 <i data-lucide="ambulance" class="w-5 h-5 text-turquoise" aria-hidden="true"></i>
@@ -153,19 +153,19 @@ function renderHero(cfg) {
                 <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">${esc(cfg.hero.emergencyDesc)}</p>
               </div>
             </div>
-            <a href="${esc(phoneHref(cfg.contact.emergencyPhone))}" class="inline-flex items-center justify-center gap-2 bg-primary-deep text-on-primary-deep px-4 py-2.5 rounded-md w-full sm:w-auto shrink-0">
+            <a href="${esc(phoneHref(cfg.contact.emergencyPhone))}" class="inline-flex items-center justify-center gap-2 bg-primary-deep text-on-primary-deep px-4 py-2.5 rounded-full w-full sm:w-auto shrink-0 hover:bg-primary transition-colors">
               <i data-lucide="phone-call" class="w-4 h-4 text-turquoise" aria-hidden="true"></i>
               <span data-design-text-token="label-md" class="font-label text-label-md">${esc(cfg.hero.emergencyCta)}</span>
             </a>
           </div>
         </div>
         <div class="lg:col-span-6 relative">
-          <div id="hero-carousel" role="region" class="relative rounded-2xl overflow-hidden shadow-md border border-outline-variant bg-surface-tint" aria-roledescription="carrousel" aria-label="Visuels de l'établissement">
+          <div id="hero-carousel" role="region" class="relative rounded-[32px] overflow-hidden shadow-card border border-outline-variant bg-surface-tint" aria-roledescription="carrousel" aria-label="Visuels de l'établissement">
             <div class="h-[260px] sm:h-[360px] lg:h-[460px]" aria-hidden="true"></div>
             ${slideHtml}
             ${controls}
           </div>
-          <div class="absolute top-3 left-2 sm:top-6 sm:-left-4 max-w-[85%] bg-surface border border-outline-variant rounded-xl p-3 sm:p-4 shadow-md flex items-center gap-3">
+          <div class="absolute top-3 left-2 sm:top-6 sm:-left-4 max-w-[85%] bg-surface/95 border border-outline-variant rounded-2xl p-3 sm:p-4 shadow-card backdrop-blur-sm flex items-center gap-3">
             <div class="w-10 h-10 rounded-lg bg-secondary-container text-on-secondary-container flex items-center justify-center shrink-0">
               <i data-lucide="clock" class="w-5 h-5" aria-hidden="true"></i>
             </div>
@@ -174,7 +174,7 @@ function renderHero(cfg) {
               <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">${esc(cfg.hero.floatingCard1.subtitle)}</p>
             </div>
           </div>
-          <div class="absolute -bottom-4 right-2 sm:-bottom-5 sm:right-6 max-w-[85%] bg-surface border border-outline-variant rounded-xl p-3 sm:p-4 shadow-md flex items-center gap-3">
+          <div class="absolute -bottom-4 right-2 sm:-bottom-5 sm:right-6 max-w-[85%] bg-surface/95 border border-outline-variant rounded-2xl p-3 sm:p-4 shadow-card backdrop-blur-sm flex items-center gap-3">
             <div class="w-10 h-10 rounded-lg bg-primary-container text-primary flex items-center justify-center shrink-0">
               <i data-lucide="heart-handshake" class="w-5 h-5" aria-hidden="true"></i>
             </div>

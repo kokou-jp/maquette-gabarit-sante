@@ -8,12 +8,12 @@ function renderSpecialties(cfg, data) {
   if (!cfg.sections.specialties) { document.getElementById("slot-specialties").innerHTML = ""; return; }
 
   const cards = (data.specialties || []).map(s => `
-    <article class="bg-surface border border-outline-variant rounded-2xl overflow-hidden shadow-sm flex flex-col h-full">
-      <img src="${esc(s.image)}" alt="${esc(s.name)}" loading="lazy" onerror="this.onerror=null;this.src='assets/images/placeholders/clinic-environment.svg'" class="w-full h-40 sm:h-48 object-cover ${s.imagePosition === "top" ? "object-top" : s.imagePosition === "bottom" ? "object-bottom" : "object-center"}">
+    <article class="bg-surface border border-outline-variant rounded-3xl overflow-hidden shadow-soft hover:shadow-card transition-shadow flex flex-col h-full">
+      <img src="${esc(s.image)}" alt="${esc(s.name)}" loading="lazy" onerror="this.onerror=null;this.src='assets/images/placeholders/clinic-environment.svg'" class="w-full h-44 sm:h-52 object-cover ${s.imagePosition === "top" ? "object-top" : s.imagePosition === "bottom" ? "object-bottom" : "object-center"}">
       <div class="p-6 flex flex-col justify-between flex-1 gap-4">
         <div class="flex flex-col gap-2">
           <div class="flex items-center gap-3">
-            <div class="w-10 h-10 rounded-lg bg-primary-container text-primary flex items-center justify-center shrink-0">
+            <div class="w-11 h-11 rounded-xl bg-primary-container text-primary flex items-center justify-center shrink-0">
               <i data-lucide="${esc(s.icon)}" class="w-5 h-5" aria-hidden="true"></i>
             </div>
             <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-primary-deep">${esc(s.name)}</h3>
@@ -21,7 +21,7 @@ function renderSpecialties(cfg, data) {
           <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">${esc(s.shortDesc)}</p>
         </div>
         <footer class="pt-4 border-t border-outline-variant flex items-center justify-between">
-          <a href="#sec-rendez-vous" data-spec="${esc(s.name)}" onclick="selectSpecFromCard(this.dataset.spec)" class="inline-flex items-center gap-2 bg-primary text-on-primary px-4 py-2 rounded-md font-label text-label-md hover:bg-primary-deep">${esc(cfg.hero.ctaPrimary)}</a>
+          <a href="#sec-rendez-vous" data-spec="${esc(s.name)}" onclick="selectSpecFromCard(this.dataset.spec)" class="inline-flex items-center gap-2 bg-primary text-on-primary px-4 py-2 rounded-full font-label text-label-md hover:bg-primary-deep transition-colors">${esc(cfg.hero.ctaPrimary)}</a>
         </footer>
       </div>
     </article>`).join("");
@@ -33,7 +33,7 @@ function renderSpecialties(cfg, data) {
     </li>`).join("");
 
   const servicesHtml = services ? `
-    <div class="bg-surface-tint border border-outline-variant rounded-2xl p-6 flex flex-col gap-4">
+    <div class="bg-surface-tint border border-outline-variant rounded-3xl p-6 flex flex-col gap-4">
       <div class="max-w-2xl">
         <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-primary-deep">${esc(data.servicesSection.title)}</h3>
         <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant mt-1">${esc(data.servicesSection.description)}</p>

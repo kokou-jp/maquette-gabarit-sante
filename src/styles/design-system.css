@@ -16,13 +16,13 @@
   --clinic-text-primary: #1C2B3A;
   --clinic-text-secondary: #526277;
   --clinic-whatsapp: #25D366;
-  --clinic-header-offset: 108px;
+  --clinic-header-offset: 112px;
 
   color-scheme: light;
 }
 
 @media (min-width: 640px) {
-  :root { --clinic-header-offset: 124px; }
+  :root { --clinic-header-offset: 128px; }
 }
 
 @media (min-width: 1024px) {
