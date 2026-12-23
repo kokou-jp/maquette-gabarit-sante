@@ -6,9 +6,13 @@
   "type": "module",
   "scripts": {
     "start": "node scripts/serve.mjs",
+    "dev": "vite",
     "test": "node scripts/smoke-test.mjs",
     "placeholders": "node scripts/generate-placeholders.mjs",
     "build": "node scripts/build-client.mjs --all",
     "build:client": "node scripts/build-client.mjs"
+  },
+  "devDependencies": {
+    "vite": "^8.4.5"
   }
 }
