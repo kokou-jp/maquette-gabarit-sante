@@ -3,13 +3,14 @@
  * Usage :
  *   node scripts/build-client.mjs <client> [<client> ...]
  *   node scripts/build-client.mjs --all
+ *   node scripts/build-client.mjs --root   (établissement par défaut, à la racine)
  * Exemple : npm run build:client -- clinique-sante-helene
  *
  * Chaque client correspond à un dossier de `prospect/` contenant config.js et
- * data.js. Le résultat est écrit dans `dist/<client>/`, plus un portail
- * `dist/index.html` listant les sites générés.
+ * data.js. Le résultat est écrit dans `dist/<client>/` (ou `dist/` avec
+ * --root). L'établissement par défaut est celui référencé dans index.html.
  */
-import { readdir, writeFile } from "node:fs/promises";
+import { readFile, readdir } from "node:fs/promises";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { build } from "vite";
@@ -29,29 +30,16 @@ async function listClients() {
   return clients.sort();
 }
 
-/** Page d'accueil de dist/ : un lien vers chaque site généré. */
-async function writePortal(clients) {
-  const links = clients.map(client =>
-    `<li><a href="./${client}/">${client}</a></li>`
-  ).join("\n        ");
-  const html = `<!DOCTYPE html>
-<html lang="fr">
-  <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Gabarit Santé — sites générés</title>
-  </head>
-  <body>
-    <h1>Gabarit Santé</h1>
-    <ul>
-        ${links}
-    </ul>
-  </body>
-</html>`;
-  await writeFile(join(root, "dist", "index.html"), html, "utf8");
+/** Établissement référencé par index.html (site affiché par défaut). */
+async function defaultClient() {
+  const html = await readFile(join(root, "index.html"), "utf8");
+  const match = html.match(/prospect\/([^/"']+)\/config\.js/);
+  return match ? match[1] : null;
 }
 
 const args = process.argv.slice(2).filter(Boolean);
+const flags = args.filter(arg => arg.startsWith("--"));
+const names = args.filter(arg => !arg.startsWith("--"));
 const available = await listClients();
 
 if (!available.length) {
@@ -59,11 +47,15 @@ if (!available.length) {
   process.exit(1);
 }
 
-const targets = args.includes("--all") ? available : args;
+const fallback = await defaultClient();
+let targets;
+if (flags.includes("--all")) targets = available;
+else if (flags.includes("--root")) targets = [fallback || available[0]];
+else targets = names;
 
 if (!targets.length) {
   console.error("Aucun client indiqué.");
-  console.error("Usage : node scripts/build-client.mjs <client> | --all");
+  console.error("Usage : node scripts/build-client.mjs <client> | --all | --root");
   console.error(`Clients disponibles : ${available.join(", ")}`);
   process.exit(1);
 }
@@ -77,17 +69,19 @@ if (invalid.length) {
 
 try {
   for (const client of targets) {
+    /* --root : un seul site déployé à la racine de dist/. */
+    const atRoot = flags.includes("--root");
     process.env.CLIENT = client;
+    process.env.OUT_DIR = atRoot ? "dist" : join("dist", client);
     await build({
       configFile: resolve(root, "vite.config.js"),
       mode: "production",
       define: { __CLIENT__: JSON.stringify(client) }
     });
-    console.log(`✓ ${client} → dist/${client}/`);
+    console.log(`✓ ${client} → ${process.env.OUT_DIR}/`);
   }
 
-  await writePortal(targets);
-  console.log(`\nBuild terminé : ${targets.length} site(s) dans dist/ (portail : dist/index.html).`);
+  console.log(`\nBuild terminé : ${targets.length} site(s) dans dist/.`);
 } catch (error) {
   console.error(`\nÉchec du build : ${error.message}`);
   process.exit(1);

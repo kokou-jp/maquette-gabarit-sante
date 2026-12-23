@@ -36,7 +36,7 @@ function copyClassicScriptsPlugin(outDir) {
 }
 
 export default defineConfig(() => {
-  const outDir = client ? `dist/${client}` : "dist";
+  const outDir = process.env.OUT_DIR || (client ? `dist/${client}` : "dist");
   return {
     /* Chemins relatifs : indispensable pour GitHub Pages (sous-dossier). */
     base: "./",

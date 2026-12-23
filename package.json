@@ -9,7 +9,7 @@
     "dev": "vite",
     "test": "node scripts/smoke-test.mjs",
     "placeholders": "node scripts/generate-placeholders.mjs",
-    "build": "node scripts/build-client.mjs --all",
+    "build": "node scripts/build-client.mjs --root",
     "build:client": "node scripts/build-client.mjs"
   },
   "devDependencies": {
