@@ -7,6 +7,8 @@
   "scripts": {
     "start": "node scripts/serve.mjs",
     "test": "node scripts/smoke-test.mjs",
-    "placeholders": "node scripts/generate-placeholders.mjs"
+    "placeholders": "node scripts/generate-placeholders.mjs",
+    "build": "node scripts/build-client.mjs --all",
+    "build:client": "node scripts/build-client.mjs"
   }
 }

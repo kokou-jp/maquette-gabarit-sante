@@ -1,6 +1,9 @@
 # Dépendances
 node_modules/
 
+# Build
+dist/
+
 # Système
 .DS_Store
 Thumbs.db
