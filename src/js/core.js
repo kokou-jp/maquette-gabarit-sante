@@ -65,6 +65,8 @@ function applyTheme(cfg) {
   Object.entries(palette).forEach(([name, value]) => {
     if (value) document.documentElement.style.setProperty(name, value);
   });
+  const themeColor = document.querySelector('meta[name="theme-color"]');
+  if (themeColor && cfg.colors.primaryDeep) themeColor.setAttribute("content", cfg.colors.primaryDeep);
 }
 
 /**

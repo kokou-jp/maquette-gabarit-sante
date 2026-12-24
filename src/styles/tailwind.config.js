@@ -21,6 +21,17 @@
   const textPrimary = color(c.textPrimary, "#1C2B3A");
   const textSecondary = color(c.textSecondary, "#526277");
   const whatsapp = color(c.whatsapp, "#25D366");
+  /* Tokens de surface optionnels : chaque établissement peut affiner ses
+     conteneurs sans modifier les composants (repli = valeurs du gabarit). */
+  const primaryContainer = color(c.primaryContainer, "#EDF5FF");
+  const onPrimaryContainer = color(c.onPrimaryContainer, "#0B3A66");
+  const secondary = color(c.secondary, "#0E8C7F");
+  const onSecondary = color(c.onSecondary, "#FFFFFF");
+  const secondaryContainer = color(c.secondaryContainer, "#E4F7F3");
+  const onSecondaryContainer = color(c.onSecondaryContainer, "#0B3F39");
+  const surfaceContainerHigh = color(c.surfaceContainerHigh, "#EAF2FA");
+  const outline = color(c.outline, "#DDE6F0");
+  const outlineVariant = color(c.outlineVariant, "#ECF1F7");
 
   /* ------------------------------------------------------------------
      Profil visuel par établissement (config.js > design).
@@ -57,6 +68,11 @@
       soft: "0 4px 12px rgba(16, 42, 67, 0.08)",
       card: "0 12px 32px rgba(16, 42, 67, 0.14)",
       lift: "0 24px 64px rgba(16, 42, 67, 0.2)"
+    },
+    tinted: {
+      soft: "0 2px 10px rgba(14, 44, 102, 0.06), 0 1px 2px rgba(14, 125, 86, 0.05)",
+      card: "0 10px 30px rgba(14, 44, 102, 0.10), 0 2px 8px rgba(14, 125, 86, 0.06)",
+      lift: "0 20px 48px rgba(14, 44, 102, 0.16), 0 4px 12px rgba(14, 125, 86, 0.08)"
     }
   };
   const boxShadow = shadowPresets[d.shadow] || shadowPresets.soft;
@@ -64,7 +80,8 @@
   const fontPresets = {
     medical: { display: '"Manrope"', headline: '"Manrope"', title: '"Manrope"', body: '"Inter"', label: '"Inter"' },
     editorial: { display: '"Fraunces"', headline: '"Fraunces"', title: '"Fraunces"', body: '"Inter"', label: '"Inter"' },
-    warm: { display: '"DM Sans"', headline: '"DM Sans"', title: '"DM Sans"', body: '"DM Sans"', label: '"DM Sans"' }
+    warm: { display: '"DM Sans"', headline: '"DM Sans"', title: '"DM Sans"', body: '"DM Sans"', label: '"DM Sans"' },
+    humanist: { display: '"Plus Jakarta Sans"', headline: '"Plus Jakarta Sans"', title: '"Plus Jakarta Sans"', body: '"DM Sans"', label: '"Plus Jakarta Sans"' }
   };
   const f = fontPresets[d.font] || fontPresets.medical;
   const stack = name => [name, ...(name === '"Fraunces"' ? ["Georgia", "serif"] : ["sans-serif"])];
@@ -85,21 +102,21 @@
           "on-primary": "#FFFFFF",
           "primary-deep": primaryDeep,
           "on-primary-deep": "#FFFFFF",
-          "primary-container": "#EDF5FF",
-          "on-primary-container": "#0B3A66",
-          "secondary": "#0E8C7F",
-          "on-secondary": "#FFFFFF",
-          "secondary-container": "#E4F7F3",
-          "on-secondary-container": "#0B3F39",
+          "primary-container": primaryContainer,
+          "on-primary-container": onPrimaryContainer,
+          "secondary": secondary,
+          "on-secondary": onSecondary,
+          "secondary-container": secondaryContainer,
+          "on-secondary-container": onSecondaryContainer,
           "surface": surface,
           "on-surface": textPrimary,
           "surface-tint": surfaceTint,
           "on-surface-tint": textPrimary,
           "surface-container": surfaceTint,
-          "surface-container-high": "#EAF2FA",
+          "surface-container-high": surfaceContainerHigh,
           "on-surface-variant": textSecondary,
-          "outline": "#DDE6F0",
-          "outline-variant": "#ECF1F7",
+          "outline": outline,
+          "outline-variant": outlineVariant,
           "success": "#008676",
           "on-success": "#060606",
           "success-container": "#E6FAF6",

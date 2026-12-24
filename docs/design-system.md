@@ -18,12 +18,21 @@ Le design system combine **Tailwind CSS** (CDN) et des tokens définis dans
 
 Les couleurs de marque sont lues depuis `config.js` au chargement. Elles sont
 également exposées en variables CSS (`--clinic-primary`, etc.) pour les styles
-non-Tailwind.
+non-Tailwind. Les tokens de surface optionnels (`primaryContainer`,
+`secondaryContainer`, `outline`, `surfaceContainerHigh`, etc.) permettent à un
+établissement d'affiner ses conteneurs sans toucher aux composants ; en leur
+absence, les valeurs du gabarit sont utilisées.
 
 ## Typographie
 
-- **Manrope** : titres (`font-display`, `font-headline`, `font-title`).
-- **Inter** : corps de texte et libellés (`font-body`, `font-label`).
+Polices pilotées par `config.js` → `design.font` :
+
+| Profil | Titres | Corps |
+| --- | --- | --- |
+| `medical` | Manrope | Inter |
+| `editorial` | Fraunces | Inter |
+| `warm` | DM Sans | DM Sans |
+| `humanist` | Plus Jakarta Sans | DM Sans |
 
 Échelle principale : `display-lg`, `headline-lg`, `headline-md`, `title-md`,
 `body-lg`, `body-md`, `body-sm`, `label-lg`, `label-md`, `label-sm`. Les tailles
@@ -57,6 +66,16 @@ Les motifs sont volontairement simples et répétés dans les composants :
 - Navigation mobile par bandeau défilable (pas de menu caché).
 
 ## Animations
+
+### Profils visuels par établissement
+
+`config.js` → `design` sélectionne les tokens sans modifier les composants :
+
+- `radius` : `sharp` | `soft` | `round`
+- `density` : `compact` | `confort` | `ample`
+- `shadow` : `flat` | `soft` | `elevated` | `tinted` (ombres bleu/vert)
+- `font` : `medical` | `editorial` | `warm` | `humanist`
+- `hero` : `split` | `centered` | `showcase` (héro panoramique pleine largeur)
 
 ### Carrousel du héro
 

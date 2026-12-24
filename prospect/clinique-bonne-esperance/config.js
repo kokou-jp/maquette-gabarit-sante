@@ -42,38 +42,50 @@ globalThis.CLINIC_CONFIG = {
 
     },
     favicon: "assets/icons/favicon-esperance.png", // remplacer par le favicon de l'établissement
-    logoAccent: "#20BFA9",
-    logoPrimary: "#1677C8",
+    logoAccent: "#129A5F",
+    logoPrimary: "#0E2C66",
     logoSize: "2.5rem" // taille du logo dans l'en-tête (taille par défaut : 2.5rem)
 
   },
 
   /* ------------------------------------------------------------------
    * 2. COULEURS DE LA MARQUE
-   * Ces valeurs alimentent le thème (variables CSS + tailwind.config.js).
-   * Aucune couleur d'établissement n'est codée en dur dans les composants.
+   * Palette tirée du logo officiel : bleu marine profond, vert émeraude
+   * (espérance / vitalité) et bleu cobalt. Ces valeurs alimentent le thème
+   * (variables CSS + tailwind.config.js). Aucune couleur d'établissement
+   * n'est codée en dur dans les composants.
    * ------------------------------------------------------------------ */
   colors: {
-    primary: "#7C5CD6",
-    primaryDeep: "#2E2350",
-    turquoise: "#1FA187",
+    primary: "#0E7D56",
+    primaryDeep: "#0E2C66",
+    turquoise: "#0B7BD1",
     surface: "#FFFFFF",
-    surfaceTint: "#F7F3FC",
-    textPrimary: "#2A2438",
-    textSecondary: "#635B75",
-    whatsapp: "#25D366"
+    surfaceTint: "#F3F9F6",
+    textPrimary: "#112540",
+    textSecondary: "#4C627B",
+    whatsapp: "#25D366",
+    /* Tokens de surface complémentaires (facultatifs, propres à l'identité). */
+    primaryContainer: "#E2F4EB",
+    onPrimaryContainer: "#0A5138",
+    secondary: "#0E2C66",
+    onSecondary: "#FFFFFF",
+    secondaryContainer: "#E4EDF8",
+    onSecondaryContainer: "#0E2C66",
+    surfaceContainerHigh: "#E6F0EB",
+    outline: "#CFE2D8",
+    outlineVariant: "#E5F0EA"
   },
 
-  /* Profil visuel : mêmes composants, apparence adaptée par établissement.
+  /* Profil visuel inédit : mêmes composants, apparence adaptée par établissement.
      radius : sharp | soft | round · density : compact | confort | ample
-     shadow : flat | soft | elevated · font : medical | editorial | warm
-     hero : split | centered */
+     shadow : flat | soft | elevated | tinted · font : medical | editorial | warm | humanist
+     hero : split | centered | showcase */
   design: {
-    radius: "round",
-    density: "confort",
-    shadow: "elevated",
-    font: "warm",
-    hero: "split"
+    radius: "soft",
+    density: "ample",
+    shadow: "tinted",
+    font: "humanist",
+    hero: "showcase"
   },
 
   /* ------------------------------------------------------------------
