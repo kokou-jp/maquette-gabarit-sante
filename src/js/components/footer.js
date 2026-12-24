@@ -24,7 +24,7 @@ function renderFooter(cfg, data) {
     : "";
 
   document.getElementById("slot-footer").innerHTML = `
-    <footer data-reveal class="bg-gradient-to-b from-primary-deep to-[#0A2946] text-on-primary-deep pt-12 sm:pt-16 pb-8 px-4 sm:px-6">
+    <footer data-reveal class="bg-gradient-to-b from-primary-deep via-primary-deep to-primary text-on-primary-deep pt-12 sm:pt-16 pb-8 px-4 sm:px-6">
       <div class="max-w-7xl mx-auto">
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-8 lg:gap-10 pb-8 border-b border-surface/15">
           <div class="lg:col-span-4 flex flex-col gap-3">
@@ -51,7 +51,7 @@ function renderFooter(cfg, data) {
             <p class="font-body text-body-sm text-primary-container tabular-nums">${esc(cfg.hours.weekdays)}</p>
             <p class="font-body text-body-sm text-primary-container tabular-nums">${esc(cfg.hours.saturday)}</p>
             <p class="font-body text-body-sm text-primary-container">${esc(cfg.hours.guard)}</p>
-            <a href="${esc(phoneHref(cfg.contact.emergencyPhone))}" class="inline-flex items-center gap-2 font-label text-label-sm text-turquoise mt-1"><i data-lucide="ambulance" class="w-4 h-4" aria-hidden="true"></i>Urgences 24h/24</a>
+            ${renderIf(data.footer.emergencyLabel, `<a href="${esc(phoneHref(cfg.contact.emergencyPhone))}" class="inline-flex items-center gap-2 font-label text-label-sm text-turquoise mt-1"><i data-lucide="ambulance" class="w-4 h-4" aria-hidden="true"></i>${esc(data.footer.emergencyLabel)}</a>`)}
           </div>
         </div>
 

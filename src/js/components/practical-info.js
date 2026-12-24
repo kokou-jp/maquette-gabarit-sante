@@ -17,7 +17,7 @@ function renderPracticalInfo(cfg, data) {
   const whatsappButton = whatsappButtonHtml(cfg);
 
   document.getElementById("slot-practical").innerHTML = `
-    <section data-reveal class="bg-surface py-section-sm md:py-section-lg border-b border-outline-variant">
+    <section id="sec-pratique" data-reveal class="bg-surface py-section-sm md:py-section-lg border-b border-outline-variant">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
         <div class="lg:col-span-6 flex flex-col gap-5">
           <div>

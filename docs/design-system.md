@@ -76,6 +76,11 @@ Les motifs sont volontairement simples et répétés dans les composants :
 - `shadow` : `flat` | `soft` | `elevated` | `tinted` (ombres bleu/vert)
 - `font` : `medical` | `editorial` | `warm` | `humanist`
 - `hero` : `split` | `centered` | `showcase` (héro panoramique pleine largeur)
+- `specialtyLayout` : `grid` (cartes verticales) | `list` (pôles en lignes)
+- `mediaSide` : `left` | `right` (côté du visuel dans « La clinique »)
+
+L'ordre des sections et l'affichage du bloc « Services & plateau technique » sont
+pilotés par `config.js` → `sections.order` et `sections.services`.
 
 ### Carrousel du héro
 

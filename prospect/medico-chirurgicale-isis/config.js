@@ -31,8 +31,8 @@ globalThis.CLINIC_CONFIG = {
     name: "Clinique Medico-Chirurgicale ISIS",
     // shortName: "Ste-Hélène",
     // since: "Lomé · Depuis 1984", // VÉRIFIÉ : ouverture en février 1984
-    badge: "CLINIQUE MEDICO-CHIRURGALE ISIS · LOMÉ",
-    slogan: "Votre santé et celle de votre famille méritent les meilleurs soins.",
+    badge: "CLINIQUE MÉDICO-CHIRURGICALE ISIS · LOMÉ",
+    slogan: "Une prise en charge médico-chirurgicale accessible, au plus près de vous à Adidogomé.",
     /* VÉRIFIÉ (site officiel) : agrément du ministère de la Santé. */
     accreditation: "",
     logo: {
@@ -61,16 +61,16 @@ globalThis.CLINIC_CONFIG = {
     whatsapp: "#25D366"
   },
 
-  /* Profil visuel : mêmes composants, apparence adaptée par établissement.
-     radius : sharp | soft | round · density : compact | confort | ample
-     shadow : flat | soft | elevated · font : medical | editorial | warm
-     hero : split | centered */
+  /* Profil visuel médical et direct : angles arrondis, densité confortable,
+     ombres douces, typographie Manrope, héro scindé, accès rapide aux urgences. */
   design: {
     radius: "soft",
     density: "confort",
     shadow: "soft",
     font: "medical",
-    hero: "split"
+    hero: "split",
+    specialtyLayout: "grid",
+    mediaSide: "left"
   },
 
   /* ------------------------------------------------------------------
@@ -103,7 +103,7 @@ globalThis.CLINIC_CONFIG = {
    * 5. RÉSEAUX / SITE WEB (facultatif)
    * ------------------------------------------------------------------ */
   social: {
-    website: "https://www.cliniquesaintehelene.com/",
+    website: "", // à renseigner avec le site officiel d'ISIS s'il existe
     facebook: "",
     linkedin: ""
   },
@@ -114,13 +114,13 @@ globalThis.CLINIC_CONFIG = {
    * cartes flottantes sur l'image.
    * ------------------------------------------------------------------ */
   hero: {
-    title: "Votre santé et celle de votre famille méritent les meilleurs soins.",
-    description: "Une prise en charge médicale attentive, des spécialités adaptées et un accompagnement centré sur votre bien-être et celui de vos proches.",
-    ctaPrimary: "Prendre rendez-vous",
-    ctaSecondary: "Découvrir nos spécialités",
-    emergencyTitle: "Une urgence médicale ?",
-    emergencyDesc: "Notre service des urgences vous accueille 24h/24 et 7j/7.",
-    emergencyCta: "Appeler les urgences",
+    title: "Des soins médico-chirurgicaux proches de vous, à Adidogomé",
+    description: "Un accueil direct, une orientation claire et un accompagnement à chaque étape : consultez nos pôles ou contactez-nous sans attendre.",
+    ctaPrimary: "Demander un rendez-vous",
+    ctaSecondary: "Explorer nos spécialités",
+    emergencyTitle: "Besoin d'une prise en charge rapide ?",
+    emergencyDesc: "Appelez notre ligne directe pour connaître les modalités d'accueil et de garde.",
+    emergencyCta: "Appeler la clinique",
     /* Diapositives du carrousel du héro. `image` reste le visuel de repli
        si `slides` est vide (compatibilité avec les anciennes configurations). */
     slides: [
@@ -129,8 +129,8 @@ globalThis.CLINIC_CONFIG = {
       { image: "assets/images/generated/hero-accompagnement.jpg", alt: "Accompagnement d'une personne âgée en consultation (photo d'illustration)" }
     ],
     image: "assets/images/generated/hero-consultation.jpg",
-    floatingCard1: { title: "Urgences disponibles 24h/24", subtitle: "Accueil sans rendez-vous" },
-    floatingCard2: { title: "Une prise en charge attentive", subtitle: "Pédiatrie, médecine & maternité" }
+    floatingCard1: { title: "Ligne directe", subtitle: "Un accueil à votre écoute" },
+    floatingCard2: { title: "Parcours simplifié", subtitle: "Orientation & rendez-vous" }
   },
 
   /* ------------------------------------------------------------------
@@ -151,13 +151,16 @@ globalThis.CLINIC_CONFIG = {
    * ------------------------------------------------------------------ */
   sections: {
     specialties: true,
+    services: false, // liste de services non vérifiée pour cet établissement
     whyUs: true,
     team: true,
     booking: true,
     emergencyBanner: true,
     practicalInfo: true,
     contact: true,
-    whatsappFab: true
+    whatsappFab: true,
+    /* Parcours « accès rapide » : ligne directe et pôles dès le début. */
+    order: ["hero", "emergencyBanner", "specialties", "booking", "whyUs", "team", "practicalInfo", "contact"]
   }
 };
 

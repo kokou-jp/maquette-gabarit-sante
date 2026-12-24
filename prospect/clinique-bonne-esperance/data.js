@@ -1,35 +1,32 @@
 /**
- * data.js — Contenu dynamique du gabarit santé
+ * data.js — Contenu de la Clinique Bonne Espérance
  * ------------------------------------------------------------------
  * Centralise tout ce qui est affiché : navigation, spécialités, arguments,
  * équipe médicale, créneaux de rendez-vous et textes de démonstration.
  * Aucune donnée spécifique n'est écrite en dur dans les composants.
  *
- * Les profils et créneaux marqués « EXEMPLE » / `isExample: true` sont des
- * données de démonstration : les remplacer par les vraies informations de
- * l'établissement avant toute mise en production.
- *
- * Les spécialités listées ci-dessous correspondent aux pôles publiés par la
- * Clinique Sainte-Hélène (voir docs/donnees-et-sources.md).
+ * Les pôles, fiches praticiens et créneaux marqués « EXEMPLE » /
+ * `isExample: true` sont des contenus de démonstration : les remplacer par
+ * les informations validées par l'établissement avant toute mise en production.
  */
 globalThis.CLINIC_DATA = {
-  /* Navigation principale (le header génère les ancres à partir de ces liens). */
+  /* Navigation principale : ordre aligné sur le parcours patient. */
   navigation: [
     { id: "accueil", label: "Accueil" },
-    { id: "clinique", label: "La clinique" },
-    { id: "specialites", label: "Spécialités" },
-    { id: "equipe", label: "Notre équipe" },
+    { id: "specialites", label: "Nos spécialités" },
     { id: "rendez-vous", label: "Rendez-vous" },
+    { id: "clinique", label: "Pourquoi nous" },
+    { id: "equipe", label: "Notre équipe" },
+    { id: "pratique", label: "Infos pratiques" },
     { id: "contact", label: "Contact" }
   ],
 
-  /* Titre et description de la section « Spécialités ». */
   specialtiesSection: {
-    title: "Des soins adaptés à chaque étape de votre vie",
-    description: "Découvrez nos spécialités et accédez rapidement aux services qui répondent à vos besoins de santé."
+    title: "Des soins pour chaque membre de la famille",
+    description: "Pôles et descriptions de démonstration (EXEMPLE) — à confirmer et remplacer par les spécialités officielles de la clinique."
   },
 
-  /* Liste des pôles médicaux : icône Lucide, image, description courte. */
+  /* Pôles de démonstration (à valider avec l'établissement). */
   specialties: [
     {
       id: "pediatrie",
@@ -68,58 +65,42 @@ globalThis.CLINIC_DATA = {
     }
   ],
 
-  /* Services et plateau technique (informations publiées par l'établissement). */
   servicesSection: {
     title: "Services & plateau technique",
-    description: "Une prise en charge complète, coordonnée au sein de l'établissement."
+    description: "Informations à renseigner avec l'établissement."
   },
+  services: [],
 
-  services: [
-    { label: "Consultations", icon: "stethoscope" },
-    { label: "Urgences 24h/24", icon: "ambulance" },
-    { label: "Hospitalisation", icon: "bed-double" },
-    { label: "Chirurgie", icon: "scissors" },
-    { label: "Circoncision", icon: "shield-plus" },
-    { label: "Échographie", icon: "scan-line" },
-    { label: "Électrocardiogramme", icon: "activity" },
-    { label: "Radiographie", icon: "bone" },
-    { label: "Laboratoire d'analyses", icon: "flask-conical" },
-    { label: "Suivi médical", icon: "clipboard-check" },
-    { label: "Soins d'accompagnement", icon: "heart-handshake" }
-  ],
-
-  /* Section « Pourquoi nous choisir » : visuel + 4 arguments clés. */
   whyUs: {
-    title: "Une clinique qui place l'humain au cœur des soins",
+    title: "Un accompagnement serein, de la première visite au suivi",
     image: "assets/images/generated/clinic-environment.jpg",
     arguments: [
       {
-        title: "Une expérience médicale reconnue",
-        desc: "Une pratique médicale structurée et reconnue au service des patients et des familles.",
-        icon: "award"
+        title: "Une écoute attentive",
+        desc: "Prendre le temps d'entendre chaque patient et de répondre à ses questions, sans précipitation.",
+        icon: "heart-handshake"
       },
       {
-        title: "Une prise en charge multidisciplinaire",
-        desc: "Consultations, imagerie, laboratoire d'analyses et hospitalisation coordonnés au même endroit.",
-        icon: "layers"
+        title: "Un parcours clair",
+        desc: "De l'orientation à la consultation, chaque étape est expliquée pour vous mettre à l'aise.",
+        icon: "compass"
       },
       {
-        title: "Un accompagnement humain et attentif",
-        desc: "Écoute, pédagogie et accueil chaleureux pour rassurer chaque patient à chaque visite.",
-        icon: "smile"
+        title: "Des soins pour toute la famille",
+        desc: "Une approche pensée pour accompagner les enfants, les adultes et les aînés.",
+        icon: "users"
       },
       {
-        title: "Une disponibilité pour les urgences",
-        desc: "Une équipe de garde mobilisée 24h/24 et 7j/7 pour répondre sans délai aux situations urgentes.",
-        icon: "shield-plus"
+        title: "Un contact facile",
+        desc: "Une ligne directe et une prise de rendez-vous simplifiée pour organiser votre venue.",
+        icon: "phone-call"
       }
     ]
   },
 
-  /* Équipe médicale : `isExample: true` affiche le badge « EXEMPLE » sur la fiche. */
   team: {
-    title: "Des professionnels engagés pour votre santé",
-    description: "Une équipe médicale et paramédicale mobilisée pour vous accompagner avec attention et professionnalisme.",
+    title: "À vos côtés, avec attention",
+    description: "Présentation de démonstration : les praticiens et disponibilités ci-dessous sont des exemples à remplacer par les profils officiels.",
     demoNotice: "Fiches de démonstration (EXEMPLE) · photos d'illustration",
     members: [
       { name: "Dr. Camille Démo", role: "Pédiatre (Exemple)", specialty: "Pédiatrie", availability: "Lun – Ven · 08h30 – 16h30 (Exemple)", image: "assets/images/generated/doctor-1.jpg", isExample: true },
@@ -129,43 +110,39 @@ globalThis.CLINIC_DATA = {
     ]
   },
 
-  /* Parcours de rendez-vous : dates et créneaux indicatifs (EXEMPLE). */
   booking: {
-    badge: "SIMULATION INTERACTIVE · EXEMPLE",
-    title: "Prenez rendez-vous en quelques étapes",
-    description: "Simplifiez votre parcours de soins en choisissant votre spécialité et votre créneau de consultation.",
+    badge: "SIMULATION · EXEMPLE",
+    title: "Organisez votre consultation sereinement",
+    description: "Choisissez votre spécialité, un créneau indicatif puis vos coordonnées pour découvrir le parcours.",
     demoNotice: "Ce parcours est une simulation visuelle de démonstration. Aucune donnée personnelle ou médicale réelle n'est enregistrée.",
-    stepLabels: ["Spécialité", "Date & créneau", "Coordonnées"],
+    stepLabels: ["Spécialité", "Moment", "Coordonnées"],
     dates: ["Jeudi 17 déc. 2026", "Vendredi 18 déc. 2026", "Samedi 19 déc. 2026"],
     slots: ["09h00", "10h30", "11h30", "14h30", "15h30", "16h30"],
-    confirmationTitle: "Votre demande de rendez-vous a bien été enregistrée",
+    confirmationTitle: "Votre demande est prête",
     confirmationNotice: "Simulation terminée : aucun rendez-vous réel n'a été pris.",
     restartLabel: "Nouvelle simulation"
   },
 
-  /* Bandeau d'urgence (le numéro vient de config.js). */
   emergencyBanner: {
-    title: "Une urgence médicale ? Nous sommes là pour vous.",
-    description: "Notre service des urgences est disponible 24h/24 et 7j/7.",
-    cta: "Appeler les urgences"
+    title: "Une urgence ? Parlons-en tout de suite.",
+    description: "Notre ligne directe vous oriente selon la situation et les modalités de garde de l'établissement.",
+    cta: "Appeler la clinique"
   },
 
-  /* Informations pratiques (adresse, téléphones et horaires viennent de config.js). */
   practicalInfo: {
     title: "Informations pratiques",
-    subtitle: "Coordonnées et horaires configurés dans config.js — à confirmer avant mise en ligne."
+    subtitle: "Adresse, téléphones et horaires issus de config.js — à confirmer avant publication."
   },
 
-  /* Section contact : textes et notice du formulaire de démonstration. */
   contactSection: {
-    title: "Nous sommes à votre écoute",
-    description: "Une question sur nos spécialités, nos horaires ou votre venue ? Notre accueil vous répond avec attention.",
+    title: "Nous vous répondons avec attention",
+    description: "Une question sur nos spécialités, nos horaires ou votre venue ? Contactez notre accueil à Agoè-Nyivé.",
     demoNotice: "Formulaire de démonstration non fonctionnel"
   },
 
-  /* Pied de page. */
   footer: {
-    description: "Établissement médical pluridisciplinaire au service de la santé de l'enfant, de la femme et de toute la famille.",
+    description: "Clinique Bonne Espérance à Agoè-Nyivé, Lomé. Des soins attentifs pour vous et vos proches.",
+    emergencyLabel: "Ligne directe",
     legal: "Mentions légales",
     privacy: "Politique de confidentialité"
   }

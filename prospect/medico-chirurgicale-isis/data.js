@@ -1,35 +1,33 @@
 /**
- * data.js — Contenu dynamique du gabarit santé
+ * data.js — Contenu de la Clinique Medico-Chirurgicale ISIS
  * ------------------------------------------------------------------
  * Centralise tout ce qui est affiché : navigation, spécialités, arguments,
  * équipe médicale, créneaux de rendez-vous et textes de démonstration.
  * Aucune donnée spécifique n'est écrite en dur dans les composants.
  *
- * Les profils et créneaux marqués « EXEMPLE » / `isExample: true` sont des
- * données de démonstration : les remplacer par les vraies informations de
- * l'établissement avant toute mise en production.
- *
- * Les spécialités listées ci-dessous correspondent aux pôles publiés par la
- * Clinique Sainte-Hélène (voir docs/donnees-et-sources.md).
+ * Les pôles, fiches praticiens et créneaux marqués « EXEMPLE » /
+ * `isExample: true` sont des contenus de démonstration : les remplacer par
+ * les informations validées par l'établissement avant toute mise en production.
  */
 globalThis.CLINIC_DATA = {
-  /* Navigation principale (le header génère les ancres à partir de ces liens). */
+  /* Navigation principale : l'urgence et le rendez-vous sont mis en avant. */
   navigation: [
     { id: "accueil", label: "Accueil" },
-    { id: "clinique", label: "La clinique" },
+    { id: "urgences", label: "Accès rapide" },
     { id: "specialites", label: "Spécialités" },
-    { id: "equipe", label: "Notre équipe" },
     { id: "rendez-vous", label: "Rendez-vous" },
+    { id: "clinique", label: "La clinique" },
+    { id: "equipe", label: "L'équipe" },
+    { id: "pratique", label: "Infos pratiques" },
     { id: "contact", label: "Contact" }
   ],
 
-  /* Titre et description de la section « Spécialités ». */
   specialtiesSection: {
-    title: "Des soins adaptés à chaque étape de votre vie",
-    description: "Découvrez nos spécialités et accédez rapidement aux services qui répondent à vos besoins de santé."
+    title: "Vos spécialités, en un seul endroit",
+    description: "Pôles et descriptions de démonstration (EXEMPLE) — à confirmer et remplacer par les spécialités officielles de la clinique."
   },
 
-  /* Liste des pôles médicaux : icône Lucide, image, description courte. */
+  /* Pôles de démonstration (à valider avec l'établissement). */
   specialties: [
     {
       id: "pediatrie",
@@ -68,58 +66,42 @@ globalThis.CLINIC_DATA = {
     }
   ],
 
-  /* Services et plateau technique (informations publiées par l'établissement). */
   servicesSection: {
     title: "Services & plateau technique",
-    description: "Une prise en charge complète, coordonnée au sein de l'établissement."
+    description: "Informations à renseigner avec l'établissement."
   },
+  services: [],
 
-  services: [
-    { label: "Consultations", icon: "stethoscope" },
-    { label: "Urgences 24h/24", icon: "ambulance" },
-    { label: "Hospitalisation", icon: "bed-double" },
-    { label: "Chirurgie", icon: "scissors" },
-    { label: "Circoncision", icon: "shield-plus" },
-    { label: "Échographie", icon: "scan-line" },
-    { label: "Électrocardiogramme", icon: "activity" },
-    { label: "Radiographie", icon: "bone" },
-    { label: "Laboratoire d'analyses", icon: "flask-conical" },
-    { label: "Suivi médical", icon: "clipboard-check" },
-    { label: "Soins d'accompagnement", icon: "heart-handshake" }
-  ],
-
-  /* Section « Pourquoi nous choisir » : visuel + 4 arguments clés. */
   whyUs: {
-    title: "Une clinique qui place l'humain au cœur des soins",
+    title: "Une clinique pensée pour un accès direct et clair",
     image: "assets/images/generated/clinic-environment.jpg",
     arguments: [
       {
-        title: "Une expérience médicale reconnue",
-        desc: "Une pratique médicale structurée et reconnue au service des patients et des familles.",
-        icon: "award"
+        title: "Une localisation facile à trouver",
+        desc: "Située à Adidogomé, la clinique est accessible depuis les quartiers environnants de Lomé.",
+        icon: "map-pin"
       },
       {
-        title: "Une prise en charge multidisciplinaire",
-        desc: "Consultations, imagerie, laboratoire d'analyses et hospitalisation coordonnés au même endroit.",
-        icon: "layers"
+        title: "Une orientation dès l'accueil",
+        desc: "Un point d'entrée unique pour vous diriger vers le bon pôle et préparer votre consultation.",
+        icon: "compass"
       },
       {
-        title: "Un accompagnement humain et attentif",
-        desc: "Écoute, pédagogie et accueil chaleureux pour rassurer chaque patient à chaque visite.",
-        icon: "smile"
+        title: "Un parcours de rendez-vous simplifié",
+        desc: "Choisissez une spécialité et un créneau indicatif avant votre venue (simulation de démonstration).",
+        icon: "calendar-check"
       },
       {
-        title: "Une disponibilité pour les urgences",
-        desc: "Une équipe de garde mobilisée 24h/24 et 7j/7 pour répondre sans délai aux situations urgentes.",
-        icon: "shield-plus"
+        title: "Une ligne directe pour vos questions",
+        desc: "Appelez-nous pour confirmer les horaires, la garde et les modalités de prise en charge.",
+        icon: "phone-call"
       }
     ]
   },
 
-  /* Équipe médicale : `isExample: true` affiche le badge « EXEMPLE » sur la fiche. */
   team: {
-    title: "Des professionnels engagés pour votre santé",
-    description: "Une équipe médicale et paramédicale mobilisée pour vous accompagner avec attention et professionnalisme.",
+    title: "Une équipe à votre service",
+    description: "Présentation de démonstration : les praticiens et disponibilités ci-dessous sont des exemples à remplacer par les profils officiels.",
     demoNotice: "Fiches de démonstration (EXEMPLE) · photos d'illustration",
     members: [
       { name: "Dr. Camille Démo", role: "Pédiatre (Exemple)", specialty: "Pédiatrie", availability: "Lun – Ven · 08h30 – 16h30 (Exemple)", image: "assets/images/generated/doctor-1.jpg", isExample: true },
@@ -129,43 +111,39 @@ globalThis.CLINIC_DATA = {
     ]
   },
 
-  /* Parcours de rendez-vous : dates et créneaux indicatifs (EXEMPLE). */
   booking: {
-    badge: "SIMULATION INTERACTIVE · EXEMPLE",
-    title: "Prenez rendez-vous en quelques étapes",
-    description: "Simplifiez votre parcours de soins en choisissant votre spécialité et votre créneau de consultation.",
+    badge: "PARCOURS INDICATIF · EXEMPLE",
+    title: "Demandez votre rendez-vous en 3 étapes",
+    description: "Sélectionnez un pôle, une date indicative puis vos coordonnées pour visualiser le parcours.",
     demoNotice: "Ce parcours est une simulation visuelle de démonstration. Aucune donnée personnelle ou médicale réelle n'est enregistrée.",
-    stepLabels: ["Spécialité", "Date & créneau", "Coordonnées"],
+    stepLabels: ["Pôle", "Créneau", "Coordonnées"],
     dates: ["Jeudi 17 déc. 2026", "Vendredi 18 déc. 2026", "Samedi 19 déc. 2026"],
     slots: ["09h00", "10h30", "11h30", "14h30", "15h30", "16h30"],
-    confirmationTitle: "Votre demande de rendez-vous a bien été enregistrée",
+    confirmationTitle: "Demande de rendez-vous simulée",
     confirmationNotice: "Simulation terminée : aucun rendez-vous réel n'a été pris.",
-    restartLabel: "Nouvelle simulation"
+    restartLabel: "Recommencer"
   },
 
-  /* Bandeau d'urgence (le numéro vient de config.js). */
   emergencyBanner: {
-    title: "Une urgence médicale ? Nous sommes là pour vous.",
-    description: "Notre service des urgences est disponible 24h/24 et 7j/7.",
-    cta: "Appeler les urgences"
+    title: "Besoin d'un accueil rapide ?",
+    description: "Appelez la ligne directe de la clinique pour être orienté selon vos besoins.",
+    cta: "Appeler la clinique"
   },
 
-  /* Informations pratiques (adresse, téléphones et horaires viennent de config.js). */
   practicalInfo: {
-    title: "Informations pratiques",
-    subtitle: "Coordonnées et horaires configurés dans config.js — à confirmer avant mise en ligne."
+    title: "Infos pratiques",
+    subtitle: "Adresse, téléphones et horaires issus de config.js — à confirmer avant publication."
   },
 
-  /* Section contact : textes et notice du formulaire de démonstration. */
   contactSection: {
-    title: "Nous sommes à votre écoute",
-    description: "Une question sur nos spécialités, nos horaires ou votre venue ? Notre accueil vous répond avec attention.",
+    title: "Contactez notre accueil",
+    description: "Pour toute question sur nos horaires, votre venue ou les modalités de consultation, notre équipe vous répond.",
     demoNotice: "Formulaire de démonstration non fonctionnel"
   },
 
-  /* Pied de page. */
   footer: {
-    description: "Établissement médical pluridisciplinaire au service de la santé de l'enfant, de la femme et de toute la famille.",
+    description: "Clinique Medico-Chirurgicale à Adidogomé, Lomé. Informations de démonstration à valider avec l'établissement.",
+    emergencyLabel: "Ligne d'urgence",
     legal: "Mentions légales",
     privacy: "Politique de confidentialité"
   }

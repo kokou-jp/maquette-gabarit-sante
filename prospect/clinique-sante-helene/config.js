@@ -30,9 +30,9 @@ globalThis.CLINIC_CONFIG = {
   identity: {
     name: "Clinique Sainte-Hélène",
     // shortName: "Ste-Hélène",
-    // since: "Lomé · Depuis 1984", // VÉRIFIÉ : ouverture en février 1984
-    badge: "CLINIQUE SAINTE-HÉLÈNE · LOMÉ",
-    slogan: "Votre santé et celle de votre famille méritent les meilleurs soins.",
+    since: "Lomé · Depuis 1984", // VÉRIFIÉ : ouverture en février 1984
+    badge: "CLINIQUE SAINTE-HÉLÈNE · LOMÉ · DEPUIS 1984",
+    slogan: "Une clinique de proximité, forte de quarante ans d'expérience au service des familles de Lomé.",
     /* VÉRIFIÉ (site officiel) : agrément du ministère de la Santé. */
     accreditation: "Agréée N° 376/2022/MSHPAUS/CAB/SG/DGAS/DESR/DSREP",
     logo: {
@@ -41,8 +41,8 @@ globalThis.CLINIC_CONFIG = {
       showText: true
     },
     favicon: "assets/icons/favicon-default.svg", // remplacer par le favicon de l'établissement
-    logoAccent: "#20BFA9",
-    logoPrimary: "#1677C8"
+    logoAccent: "#2FBF9F",
+    logoPrimary: "#0E8C7F"
   },
 
   /* ------------------------------------------------------------------
@@ -61,16 +61,16 @@ globalThis.CLINIC_CONFIG = {
     whatsapp: "#25D366"
   },
 
-  /* Profil visuel : mêmes composants, apparence adaptée par établissement.
-     radius : sharp | soft | round · density : compact | confort | ample
-     shadow : flat | soft | elevated · font : medical | editorial | warm
-     hero : split | centered */
+  /* Profil visuel éditorial et institutionnel : angles nets, typographie
+     serif, espacement généreux, sans ombres, héro centré, pôles en lignes. */
   design: {
     radius: "sharp",
     density: "ample",
     shadow: "flat",
     font: "editorial",
-    hero: "centered"
+    hero: "centered",
+    specialtyLayout: "list",
+    mediaSide: "right"
   },
 
   /* ------------------------------------------------------------------
@@ -114,10 +114,10 @@ globalThis.CLINIC_CONFIG = {
    * cartes flottantes sur l'image.
    * ------------------------------------------------------------------ */
   hero: {
-    title: "Votre santé et celle de votre famille méritent les meilleurs soins.",
-    description: "Une prise en charge médicale attentive, des spécialités adaptées et un accompagnement centré sur votre bien-être et celui de vos proches.",
+    title: "Depuis 1984, la santé de vos proches au cœur de notre maison",
+    description: "À Tokoin Doulassamé, une équipe pluridisciplinaire vous accueille pour les consultations, les examens, l'hospitalisation et les urgences, dans un même établissement.",
     ctaPrimary: "Prendre rendez-vous",
-    ctaSecondary: "Découvrir nos spécialités",
+    ctaSecondary: "Découvrir nos pôles",
     emergencyTitle: "Une urgence médicale ?",
     emergencyDesc: "Notre service des urgences vous accueille 24h/24 et 7j/7.",
     emergencyCta: "Appeler les urgences",
@@ -130,7 +130,7 @@ globalThis.CLINIC_CONFIG = {
     ],
     image: "assets/images/generated/hero-consultation.jpg",
     floatingCard1: { title: "Urgences disponibles 24h/24", subtitle: "Accueil sans rendez-vous" },
-    floatingCard2: { title: "Une prise en charge attentive", subtitle: "Pédiatrie, médecine & maternité" }
+    floatingCard2: { title: "Un plateau technique complet", subtitle: "Consultations, examens & hospitalisation" }
   },
 
   /* ------------------------------------------------------------------
@@ -151,13 +151,17 @@ globalThis.CLINIC_CONFIG = {
    * ------------------------------------------------------------------ */
   sections: {
     specialties: true,
+    services: true,
     whyUs: true,
     team: true,
     booking: true,
     emergencyBanner: true,
     practicalInfo: true,
     contact: true,
-    whatsappFab: true
+    whatsappFab: true,
+    /* Parcours institutionnel : présentation et pôles avant le rendez-vous,
+       urgences et contact en clôture. */
+    order: ["hero", "whyUs", "specialties", "team", "booking", "practicalInfo", "emergencyBanner", "contact"]
   }
 };
 

@@ -43,15 +43,22 @@ l'établissement :
 ```js
 sections: {
   specialties: true,
+  services: false,      // masque le bloc « Services & plateau technique »
   whyUs: true,
   team: false,          // ex. : pas de photos d'équipe disponibles
   booking: true,
   emergencyBanner: false,
   practicalInfo: true,
   contact: true,
-  whatsappFab: true
+  whatsappFab: true,
+  /* Ordre d'affichage des sections dans <main> (les clés sont les noms des slots). */
+  order: ["hero", "specialties", "booking", "whyUs", "team", "practicalInfo", "emergencyBanner", "contact"]
 }
 ```
+
+`config.design` permet en outre de choisir la présentation des pôles
+(`specialtyLayout: "grid" | "list"`) et le côté du visuel dans la section
+« La clinique » (`mediaSide: "left" | "right"`).
 
 ## 5. Contenus (`data.js`)
 

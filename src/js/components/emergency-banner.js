@@ -9,7 +9,7 @@ function renderEmergencyBanner(cfg, data) {
   if (!cfg.sections.emergencyBanner) { document.getElementById("slot-emergency").innerHTML = ""; return; }
 
   document.getElementById("slot-emergency").innerHTML = `
-    <section data-reveal class="bg-gradient-to-br from-primary-deep via-primary-deep to-primary/80 text-on-primary-deep py-12 sm:py-16">
+    <section id="sec-urgences" data-reveal class="bg-gradient-to-br from-primary-deep via-primary-deep to-primary/80 text-on-primary-deep py-12 sm:py-16">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col lg:flex-row lg:items-center justify-between gap-6 sm:gap-8">
         <div>
           <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-primary-deep">${esc(data.emergencyBanner.title)}</h2>

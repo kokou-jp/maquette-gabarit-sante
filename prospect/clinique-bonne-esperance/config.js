@@ -33,8 +33,8 @@ globalThis.CLINIC_CONFIG = {
     // since: "Lomé · Depuis 1984", // VÉRIFIÉ : ouverture en février 1984
     badge: "CLINIQUE BONNE ESPERANCE · LOMÉ",
     slogan: "Votre santé et celle de votre famille méritent les meilleurs soins.",
-    /* VÉRIFIÉ (site officiel) : agrément du ministère de la Santé. */
-    accreditation: "Agréée N° 376/2022/MSHPAUS/CAB/SG/DGAS/DESR/DSREP",
+    /* Agrément à confirmer auprès de l'établissement avant publication. */
+    accreditation: "",
     logo: {
       image: "assets/images/brand/logo-esperance.svg", // remplacer par le logo de l'établissement
       alt: "Clinique Bonne Espérance — Logo officiel",
@@ -85,7 +85,9 @@ globalThis.CLINIC_CONFIG = {
     density: "ample",
     shadow: "tinted",
     font: "humanist",
-    hero: "showcase"
+    hero: "showcase",
+    specialtyLayout: "grid",
+    mediaSide: "right"
   },
 
   /* ------------------------------------------------------------------
@@ -118,7 +120,7 @@ globalThis.CLINIC_CONFIG = {
    * 5. RÉSEAUX / SITE WEB (facultatif)
    * ------------------------------------------------------------------ */
   social: {
-    website: "https://www.cliniquesaintehelene.com/",
+    website: "", // à renseigner avec le site officiel de la clinique s'il existe
     facebook: "",
     linkedin: ""
   },
@@ -129,13 +131,13 @@ globalThis.CLINIC_CONFIG = {
    * cartes flottantes sur l'image.
    * ------------------------------------------------------------------ */
   hero: {
-    title: "Votre santé et celle de votre famille méritent les meilleurs soins.",
-    description: "Une prise en charge médicale attentive, des spécialités adaptées et un accompagnement centré sur votre bien-être et celui de vos proches.",
-    ctaPrimary: "Prendre rendez-vous",
-    ctaSecondary: "Découvrir nos spécialités",
+    title: "L'espoir d'une prise en charge attentive, pour toute la famille",
+    description: "À Agoè-Nyivé, la Clinique Bonne Espérance vous accompagne avec écoute et sérénité : découvrez nos spécialités et organisez votre consultation en quelques clics.",
+    ctaPrimary: "Réserver une consultation",
+    ctaSecondary: "Voir nos spécialités",
     emergencyTitle: "Une urgence médicale ?",
-    emergencyDesc: "Notre service des urgences vous accueille 24h/24 et 7j/7.",
-    emergencyCta: "Appeler les urgences",
+    emergencyDesc: "Appelez notre ligne directe pour être orienté rapidement par notre accueil.",
+    emergencyCta: "Appeler la clinique",
     /* Diapositives du carrousel du héro. `image` reste le visuel de repli
        si `slides` est vide (compatibilité avec les anciennes configurations). */
     slides: [
@@ -144,8 +146,8 @@ globalThis.CLINIC_CONFIG = {
       { image: "assets/images/generated/hero-accompagnement.jpg", alt: "Accompagnement d'une personne âgée en consultation (photo d'illustration)" }
     ],
     image: "assets/images/generated/hero-consultation.jpg",
-    floatingCard1: { title: "Urgences disponibles 24h/24", subtitle: "Accueil sans rendez-vous" },
-    floatingCard2: { title: "Une prise en charge attentive", subtitle: "Pédiatrie, médecine & maternité" }
+    floatingCard1: { title: "Un accueil à l'écoute", subtitle: "Orientation et informations pratiques" },
+    floatingCard2: { title: "Votre parcours, simplifié", subtitle: "Choisissez votre spécialité et votre créneau" }
   },
 
   /* ------------------------------------------------------------------
@@ -166,13 +168,16 @@ globalThis.CLINIC_CONFIG = {
    * ------------------------------------------------------------------ */
   sections: {
     specialties: true,
+    services: false, // liste de services non vérifiée pour cet établissement
     whyUs: true,
     team: true,
     booking: true,
     emergencyBanner: true,
     practicalInfo: true,
     contact: true,
-    whatsappFab: true
+    whatsappFab: true,
+    /* Parcours patient : découvrir → réserver → rassurer → contacter. */
+    order: ["hero", "specialties", "booking", "whyUs", "team", "practicalInfo", "emergencyBanner", "contact"]
   }
 };
 

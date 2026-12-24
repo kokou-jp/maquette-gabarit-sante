@@ -153,12 +153,38 @@ function initScrollReveal() {
 }
 
 /**
+ * applySectionOrder(cfg) — réordonne les slots du <main> selon
+ * cfg.sections.order. Sans ordre configuré, l'ordre de index.html est conservé.
+ */
+function applySectionOrder(cfg) {
+  const main = document.getElementById("main-content");
+  const order = cfg.sections && cfg.sections.order;
+  if (!main || !Array.isArray(order) || !order.length || typeof main.appendChild !== "function") return;
+  /* Correspondance entre les clés de config.sections et les ids des slots. */
+  const slotByKey = {
+    hero: "slot-hero",
+    specialties: "slot-specialties",
+    whyUs: "slot-why-us",
+    team: "slot-team",
+    booking: "slot-booking",
+    emergencyBanner: "slot-emergency",
+    practicalInfo: "slot-practical",
+    contact: "slot-contact"
+  };
+  order.forEach(key => {
+    const slot = document.getElementById(slotByKey[key] || `slot-${key}`);
+    if (slot && slot.parentNode === main) main.appendChild(slot);
+  });
+}
+
+/**
  * renderAll(cfg, data) — orchestrateur : appelle chaque composant dans l'ordre.
  * Les composants sont définis dans src/js/components/ et chargés avant
  * l'appel (init.js).
  */
 function renderAll(cfg, data) {
   applyTheme(cfg);
+  applySectionOrder(cfg);
 
   /* Bandeau d'annonce : respecte l'interrupteur showProposalBanner.
      Le bandeau peut être commenté dans le HTML : on vérifie sa présence. */

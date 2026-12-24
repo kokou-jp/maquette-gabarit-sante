@@ -1,32 +1,30 @@
 /**
- * data.js — Contenu dynamique du gabarit santé
+ * data.js — Contenu de la Clinique Sainte-Hélène
  * ------------------------------------------------------------------
  * Centralise tout ce qui est affiché : navigation, spécialités, arguments,
  * équipe médicale, créneaux de rendez-vous et textes de démonstration.
  * Aucune donnée spécifique n'est écrite en dur dans les composants.
  *
- * Les profils et créneaux marqués « EXEMPLE » / `isExample: true` sont des
- * données de démonstration : les remplacer par les vraies informations de
- * l'établissement avant toute mise en production.
- *
- * Les spécialités listées ci-dessous correspondent aux pôles publiés par la
- * Clinique Sainte-Hélène (voir docs/donnees-et-sources.md).
+ * Les pôles et services ci-dessous correspondent aux informations publiées
+ * sur le site officiel de la Clinique Sainte-Hélène (voir
+ * docs/donnees-et-sources.md). Les profils et créneaux marqués « EXEMPLE » /
+ * `isExample: true` restent des données de démonstration à remplacer.
  */
 globalThis.CLINIC_DATA = {
   /* Navigation principale (le header génère les ancres à partir de ces liens). */
   navigation: [
     { id: "accueil", label: "Accueil" },
     { id: "clinique", label: "La clinique" },
-    { id: "specialites", label: "Spécialités" },
+    { id: "specialites", label: "Nos pôles" },
     { id: "equipe", label: "Notre équipe" },
     { id: "rendez-vous", label: "Rendez-vous" },
-    { id: "contact", label: "Contact" }
+    { id: "contact", label: "Nous contacter" }
   ],
 
   /* Titre et description de la section « Spécialités ». */
   specialtiesSection: {
-    title: "Des soins adaptés à chaque étape de votre vie",
-    description: "Découvrez nos spécialités et accédez rapidement aux services qui répondent à vos besoins de santé."
+    title: "Cinq pôles pour accompagner chaque étape de la vie",
+    description: "Pédiatrie, médecine générale, gynécologie-obstétrique, examens et soins d'accompagnement : une prise en charge coordonnée au sein de l'établissement."
   },
 
   /* Liste des pôles médicaux : icône Lucide, image, description courte. */
@@ -90,7 +88,7 @@ globalThis.CLINIC_DATA = {
 
   /* Section « Pourquoi nous choisir » : visuel + 4 arguments clés. */
   whyUs: {
-    title: "Une clinique qui place l'humain au cœur des soins",
+    title: "Une maison de santé ouverte en 1984, toujours à votre écoute",
     image: "assets/images/generated/clinic-environment.jpg",
     arguments: [
       {
@@ -165,7 +163,8 @@ globalThis.CLINIC_DATA = {
 
   /* Pied de page. */
   footer: {
-    description: "Établissement médical pluridisciplinaire au service de la santé de l'enfant, de la femme et de toute la famille.",
+    description: "Établissement médical pluridisciplinaire à Lomé depuis 1984, au service de la santé de l'enfant, de la femme et de toute la famille.",
+    emergencyLabel: "Urgences 24h/24",
     legal: "Mentions légales",
     privacy: "Politique de confidentialité"
   }

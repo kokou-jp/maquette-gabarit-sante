@@ -37,6 +37,13 @@ maquette : ils doivent être confirmés par l'établissement avant publication.
 | Visuels du héro, des spécialités et de l'équipe | `assets/images/generated/` | photos d'illustration sous licence libre, **non officielles** (voir `assets/images/CREDITS.md`) |
 | Coordonnées des presets ISIS, Bonne Espérance, Sainte Catherine, St KISITO | `config.js` → `CLINIC_PRESETS` | suffixe « (EXEMPLE) » |
 | Textes éditoriaux du héro et des arguments | `config.js`, `data.js` | à faire valider par la clinique |
+| Pôles de ISIS et Bonne Espérance | `prospect/*/data.js` → `specialties` | mention « EXEMPLE » dans `specialtiesSection.description`, à valider avec chaque établissement |
+
+Les informations vérifiées ci-dessus (agrément, site officiel, services et
+pôles) ne concernent que la **Clinique Sainte-Hélène**. Les configurations
+d'ISIS et de Bonne Espérance ne reprennent plus son agrément, son site web
+ni sa liste de services (`sections.services: false`) ; leurs horaires,
+coordonnées et modalités de garde sont à confirmer avec chaque clinique.
 
 ## 3. Éléments volontairement non repris
 
